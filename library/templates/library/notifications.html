@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% load i18n library_tags %}
+
+{% block title %}{% trans "Xabarnomalar" %} — {% trans "Kutubxona" %}{% endblock %}
+
+{% block content %}
+<div class="header-row">
+    <h1>{% trans "Xabarnomalar" %}</h1>
+    {% if unread_notifications_count %}
+        <form method="post" action="{% url 'library:notification_read_all' %}" class="inline-form">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-secondary btn-sm">{% trans "Barchasini o'qilgan deb belgilash" %}</button>
+        </form>
+    {% endif %}
+</div>
+
+<div class="card">
+    {% if notifications %}
+        {% for item in notifications %}
+            <div class="review-item" style="display: flex; justify-content: space-between; gap: 14px; align-items: flex-start;">
+                <div>
+                    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                        <strong>{{ item.title }}</strong>
+                        {% if not item.is_read %}
+                            <span class="badge badge-info">{% trans "Yangi" %}</span>
+                        {% endif %}
+                        <span class="muted">{{ item.created_at|date:"Y-m-d H:i" }}</span>
+                    </div>
+                    <p style="margin: 6px 0 0;">{{ item.message }}</p>
+                </div>
+                {% if not item.is_read %}
+                    <form method="post" action="{% url 'library:notification_read' pk=item.pk %}" class="inline-form">
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                        <button type="submit" class="btn btn-secondary btn-sm">{% trans "O'qildi" %}</button>
+                    </form>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        {% if is_paginated %}
+            <nav class="pagination">
+                {% if page_obj.has_previous %}
+                    <a class="btn btn-secondary btn-sm" href="?{% query_transform page=page_obj.previous_page_number %}">&laquo; {% trans "Oldingi" %}</a>
+                {% endif %}
+                <span class="muted">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+                {% if page_obj.has_next %}
+                    <a class="btn btn-secondary btn-sm" href="?{% query_transform page=page_obj.next_page_number %}">{% trans "Keyingi" %} &raquo;</a>
+                {% endif %}
+            </nav>
+        {% endif %}
+    {% else %}
+        <p class="muted" style="margin: 0;">{% trans "Hozircha xabarnomalar yo'q." %}</p>
+    {% endif %}
+</div>
+{% endblock %}

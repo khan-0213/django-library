@@ -1,0 +1,845 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+
+msgid "Kutubxona"
+msgstr "Библиотека"
+
+msgid "Katalog"
+msgstr "Каталог"
+
+msgid "Mening qarzlarim"
+msgstr "Мои книги"
+
+msgid "Profil"
+msgstr "Профиль"
+
+msgid "Faol qarzlar"
+msgstr "Активные выдачи"
+
+msgid "Muddati o'tganlar"
+msgstr "Просроченные"
+
+msgid "Kitob qo'shish"
+msgstr "Добавить книгу"
+
+msgid "Kutubxonachi"
+msgstr "Библиотекарь"
+
+msgid "O'quvchi"
+msgstr "Читатель"
+
+msgid "Chiqish"
+msgstr "Выйти"
+
+msgid "Kirish"
+msgstr "Войти"
+
+msgid "Ro'yxatdan o'tish"
+msgstr "Регистрация"
+
+msgid "Til tanlash"
+msgstr "Выбор языка"
+
+msgid "Tizimga kirish"
+msgstr "Вход в систему"
+
+msgid "Kitob qarzga olish va shaxsiy sahifangizni ko'rish uchun tizimga kiring."
+msgstr "Войдите, чтобы брать книги и просматривать личный кабинет."
+
+msgid "Foydalanuvchi nomi"
+msgstr "Имя пользователя"
+
+msgid "Parol"
+msgstr "Пароль"
+
+msgid "Hisobingiz yo'qmi?"
+msgstr "Нет аккаунта?"
+
+msgid "O'quvchi sifatida hisob yarating va kutubxona kitoblaridan foydalaning."
+msgstr "Создайте аккаунт читателя, чтобы пользоваться книгами библиотеки."
+
+msgid "Allaqachon hisobingiz bormi?"
+msgstr "Уже есть аккаунт?"
+
+msgid "Kitoblar katalogi"
+msgstr "Каталог книг"
+
+msgid "Yangi kitob qo'shish"
+msgstr "Добавить новую книгу"
+
+msgid "Sarlavha, muallif, janr yoki ISBN bo'yicha qidirish..."
+msgstr "Поиск по названию, автору, жанру или ISBN..."
+
+msgid "Barcha janrlar"
+msgstr "Все жанры"
+
+msgid "Barcha mualliflar"
+msgstr "Все авторы"
+
+msgid "Faqat mavjudlari"
+msgstr "Только доступные"
+
+msgid "Qidirish"
+msgstr "Поиск"
+
+msgid "Tozalash"
+msgstr "Сбросить"
+
+msgid "Muallif"
+msgstr "Автор"
+
+msgid "Nashr yili"
+msgstr "Год издания"
+
+msgid "Mavjud"
+msgstr "Доступно"
+
+msgid "Bo'sh nusxa yo'q"
+msgstr "Нет в наличии"
+
+msgid "Batafsil"
+msgstr "Подробнее"
+
+msgid "Sahifalar"
+msgstr "Страницы"
+
+msgid "Oldingi"
+msgstr "Назад"
+
+msgid "Keyingi"
+msgstr "Вперёд"
+
+msgid "Qidiruv shartlariga mos kitoblar topilmadi."
+msgstr "Книги по вашему запросу не найдены."
+
+msgid "Katalogga qaytish"
+msgstr "Вернуться в каталог"
+
+msgid "Tahrirlash"
+msgstr "Редактировать"
+
+msgid "O'chirish"
+msgstr "Удалить"
+
+msgid "Mavjud nusxalar"
+msgstr "Доступные экземпляры"
+
+msgid "Hozirda bo'sh nusxa qolmagan"
+msgstr "Свободных экземпляров нет"
+
+msgid "Siz bu kitobni qarzga olgansiz"
+msgstr "Вы уже взяли эту книгу"
+
+msgid "qaytarish muddati"
+msgstr "срок возврата"
+
+msgid "Qarzga olish"
+msgstr "Взять книгу"
+
+msgid "Bo'sh nusxa qolmagani uchun qarzga olib bo'lmaydi."
+msgstr "Невозможно взять книгу, так как нет свободных экземпляров."
+
+msgid "Limit to'lgan"
+msgstr "Лимит исчерпан"
+
+msgid "Qarzga olish uchun kiring"
+msgstr "Войдите, чтобы взять книгу"
+
+msgid "Ushbu kitob bo'yicha faol qarzlar"
+msgstr "Активные выдачи по этой книге"
+
+msgid "Olingan sana"
+msgstr "Дата выдачи"
+
+msgid "Qaytarish muddati"
+msgstr "Срок возврата"
+
+msgid "Holat"
+msgstr "Статус"
+
+msgid "Amal"
+msgstr "Действие"
+
+msgid "Muddati o'tgan"
+msgstr "Просрочено"
+
+msgid "Qarzda"
+msgstr "На руках"
+
+msgid "Qaytarildi"
+msgstr "Отметить возврат"
+
+msgid "Muallif kitoblari"
+msgstr "Книги автора"
+
+msgid "Bu muallifning kitoblari hali qo'shilmagan."
+msgstr "Книги этого автора пока не добавлены."
+
+msgid "Janr"
+msgstr "Жанр"
+
+msgid "Ushbu janrdagi kitoblar"
+msgstr "Книги в этом жанре"
+
+msgid "Bu janrda hozircha kitoblar yo'q."
+msgstr "В этом жанре пока нет книг."
+
+msgid "Yana %(count)s ta kitob olish mumkin"
+msgstr "Можно взять ещё %(count)s книг(и)"
+
+msgid "Sizda <strong>%(count)s</strong> ta muddati o'tgan kitob bor! Iltimos, tezroq kutubxonaga qaytaring."
+msgstr "У вас <strong>%(count)s</strong> просроченных книг! Пожалуйста, верните их в библиотеку как можно скорее."
+
+msgid "Hozir qo'limdagi kitoblar"
+msgstr "Книги на руках"
+
+msgid "Kitob"
+msgstr "Книга"
+
+msgid "Hozirda sizda qarzga olingan kitoblar yo'q."
+msgstr "У вас сейчас нет взятых книг."
+
+msgid "Katalogdan kitob tanlang"
+msgstr "Выберите книгу из каталога"
+
+msgid "Qaytarilgan kitoblar tarixi"
+msgstr "История возвращённых книг"
+
+msgid "Qaytarilgan sana"
+msgstr "Дата возврата"
+
+msgid "Qaytarilgan"
+msgstr "Возвращено"
+
+msgid "Qaytarilgan kitoblar tarixi hali bo'sh."
+msgstr "История возвращённых книг пока пуста."
+
+msgid "Kitob nomi, ISBN yoki o'quvchi bo'yicha qidirish..."
+msgstr "Поиск по названию книги, ISBN или читателю..."
+
+msgid "Hozirda faol qarzlar mavjud emas."
+msgstr "Активных выдач сейчас нет."
+
+msgid "Muddati o'tgan qarzlar"
+msgstr "Просроченные выдачи"
+
+msgid "Barcha faol qarzlar"
+msgstr "Все активные выдачи"
+
+msgid "Muddati o'tgan qarzlar yo'q."
+msgstr "Просроченных выдач нет."
+
+msgid "Kitobni tahrirlash"
+msgstr "Редактировать книгу"
+
+msgid "Kitob sahifasiga qaytish"
+msgstr "Вернуться к книге"
+
+msgid "Saqlash"
+msgstr "Сохранить"
+
+msgid "Bekor qilish"
+msgstr "Отмена"
+
+msgid "Kitobni o'chirish"
+msgstr "Удалить книгу"
+
+msgid "Haqiqatan ham <strong>\"%(title)s\"</strong> (%(author)s) kitobini o'chirmoqchimisiz?"
+msgstr "Вы действительно хотите удалить книгу <strong>«%(title)s»</strong> (%(author)s)?"
+
+msgid "Ha, o'chirish"
+msgstr "Да, удалить"
+
+msgid "Shaxsiy profil"
+msgstr "Личный профиль"
+
+msgid "Profilni tahrirlash"
+msgstr "Редактировать профиль"
+
+msgid "Email"
+msgstr "Эл. почта"
+
+msgid "Kiritilmagan"
+msgstr "Не указано"
+
+msgid "Telefon"
+msgstr "Телефон"
+
+msgid "Manzil"
+msgstr "Адрес"
+
+msgid "Ro'yxatdan o'tgan sana"
+msgstr "Дата регистрации"
+
+msgid "O'quvchi statistikasi"
+msgstr "Статистика читателя"
+
+msgid "Jami olingan kitoblar"
+msgstr "Всего взято книг"
+
+msgid "Hozir qo'limda"
+msgstr "Сейчас на руках"
+
+msgid "Qaytarilgan kitoblar"
+msgstr "Возвращено книг"
+
+msgid "Muddatida"
+msgstr "Вовремя"
+
+msgid "Sevimli janr"
+msgstr "Любимый жанр"
+
+msgid "hali aniqlanmagan"
+msgstr "пока не определён"
+
+msgid "Kutubxonachi statistikasi"
+msgstr "Статистика библиотекаря"
+
+msgid "Rasmiylashtirgan qarzlari"
+msgstr "Оформлено выдач"
+
+msgid "Katalogdagi jami kitoblar"
+msgstr "Всего книг в каталоге"
+
+msgid "Kutubxonadagi faol qarzlar"
+msgstr "Активные выдачи в библиотеке"
+
+msgid "Kutubxonadagi muddati o'tganlar"
+msgstr "Просроченные в библиотеке"
+
+msgid "Oxirgi faollik (qarzlar)"
+msgstr "Последняя активность (выдачи)"
+
+msgid "Barchasini ko'rish"
+msgstr "Смотреть все"
+
+msgid "Hali kitob qarzga olmagansiz."
+msgstr "Вы ещё не брали книги."
+
+msgid "Katalogga o'tish"
+msgstr "Перейти в каталог"
+
+msgid "Profilga qaytish"
+msgstr "Вернуться в профиль"
+
+msgid "Yangi rasm yuklashingiz yoki ma'lumotlaringizni yangilashingiz mumkin."
+msgstr "Вы можете загрузить новое фото или обновить личные данные."
+
+msgid "Ism"
+msgstr "Имя"
+
+msgid "Familiya"
+msgstr "Фамилия"
+
+msgid "Profil rasmi"
+msgstr "Фото профиля"
+
+msgid "Telefon raqam"
+msgstr "Номер телефона"
+
+msgid "O'zingiz haqingizda"
+msgstr "О себе"
+
+msgid "Qisqacha ma'lumot..."
+msgstr "Краткая информация..."
+
+msgid "Shahar, tuman..."
+msgstr "Город, район..."
+
+msgid "Sarlavha"
+msgstr "Название"
+
+msgid "Janrlar"
+msgstr "Жанры"
+
+msgid "ISBN"
+msgstr "ISBN"
+
+msgid "Tavsif"
+msgstr "Описание"
+
+msgid "Jami nusxalar"
+msgstr "Всего экземпляров"
+
+msgid "Vafot sanasi tug'ilgan sanadan oldin bo'lishi mumkin emas."
+msgstr "Дата смерти не может быть раньше даты рождения."
+
+msgid "Mavjud nusxalar soni jami nusxalar sonidan ko'p bo'lishi mumkin emas."
+msgstr "Доступных экземпляров не может быть больше общего количества."
+
+msgid "Qaytarish muddati olingan sanadan oldin bo'lishi mumkin emas."
+msgstr "Срок возврата не может быть раньше даты выдачи."
+
+msgid "Qaytarilgan vaqt olingan vaqtdan oldin bo'lishi mumkin emas."
+msgstr "Время возврата не может быть раньше времени выдачи."
+
+msgid "O'quvchi ushbu kitobni allaqachon qarzga olgan."
+msgstr "Читатель уже взял эту книгу."
+
+msgid "Ushbu kitobdan hozirda bo'sh nusxa mavjud emas."
+msgstr "Свободных экземпляров этой книги сейчас нет."
+
+msgid "Bir o'quvchi ko'pi bilan %(limit)d ta kitob qarzga olishi mumkin."
+msgstr "Читатель может взять не более %(limit)d книг одновременно."
+
+msgid "Ro'yxatdan muvaffaqiyatli o'tdingiz! Endi tizimga kiring."
+msgstr "Регистрация прошла успешно! Теперь вы можете войти."
+
+msgid "Bu sahifa faqat kutubxonachilar uchun ruxsat etilgan."
+msgstr "Эта страница доступна только библиотекарям."
+
+msgid "Siz ushbu kitobni allaqachon qarzga olgansiz."
+msgstr "Вы уже взяли эту книгу."
+
+msgid "Siz bir vaqtning o'zida ko'pi bilan %(limit)d ta kitob qarzga olishingiz mumkin."
+msgstr "Вы можете взять не более %(limit)d книг одновременно."
+
+msgid "Ushbu kitobdan hozirda bo'sh nusxa qolmagan."
+msgstr "Свободных экземпляров этой книги не осталось."
+
+msgid "\"%(title)s\" kitobi sizga qarzga berildi."
+msgstr "Книга «%(title)s» выдана вам."
+
+msgid "Bu qarz allaqachon qaytarilgan."
+msgstr "Эта книга уже возвращена."
+
+msgid "\"%(title)s\" kitobi (%(reader)s) qaytarildi."
+msgstr "Книга «%(title)s» (%(reader)s) отмечена как возвращённая."
+
+msgid "\"%(title)s\" kitobi muvaffaqiyatli qo'shildi."
+msgstr "Книга «%(title)s» успешно добавлена."
+
+msgid "\"%(title)s\" kitobi muvaffaqiyatli yangilandi."
+msgstr "Книга «%(title)s» успешно обновлена."
+
+msgid "\"%(title)s\" kitobiga bog'langan qarz yozuvlari borligi sababli o'chirib bo'lmaydi."
+msgstr "Невозможно удалить книгу «%(title)s», так как с ней связаны записи о выдаче."
+
+msgid "\"%(title)s\" kitobi o'chirildi."
+msgstr "Книга «%(title)s» удалена."
+
+msgid "Profil ma'lumotlari muvaffaqiyatli yangilandi."
+msgstr "Данные профиля успешно обновлены."
+
+msgid "Tarixiy roman"
+msgstr "Исторический роман"
+
+msgid "Badiiy adabiyot"
+msgstr "Художественная литература"
+
+msgid "Drama"
+msgstr "Драма"
+
+msgid "Fantastika"
+msgstr "Фантастика"
+
+msgid "She'riyat"
+msgstr "Поэзия"
+
+msgid "Dasturlash"
+msgstr "Программирование"
+
+msgid "Bolalar adabiyoti"
+msgstr "Детская литература"
+
+msgid "Kitob muqovasi"
+msgstr "Обложка книги"
+
+msgid "Baho"
+msgstr "Оценка"
+
+msgid "Sharh"
+msgstr "Отзыв"
+
+msgid "Kitob haqida fikringizni yozing..."
+msgstr "Напишите ваше мнение о книге..."
+
+msgid "Sevimlilar"
+msgstr "Избранное"
+
+msgid "Sevimli kitoblar"
+msgstr "Избранные книги"
+
+msgid "Sevimlilarga qo'shish"
+msgstr "В избранное"
+
+msgid "Sevimlilardan olish"
+msgstr "Убрать из избранного"
+
+msgid "Sevimlilarda"
+msgstr "В избранном"
+
+msgid "Sevimli kitoblar ro'yxatingiz bo'sh."
+msgstr "Ваш список избранных книг пуст."
+
+msgid "ta sharh"
+msgstr "отзыв(ов)"
+
+msgid "Hali baholanmagan"
+msgstr "Пока без оценок"
+
+msgid "Navbatda"
+msgstr "В очереди"
+
+msgid "Tayyor"
+msgstr "Готово"
+
+msgid "Olingan"
+msgstr "Выдано"
+
+msgid "Bekor qilingan"
+msgstr "Отменено"
+
+msgid "Kitob siz uchun tayyor!"
+msgstr "Книга готова для вас!"
+
+msgid "Navbatdasiz"
+msgstr "Вы в очереди"
+
+msgid "Navbatni bekor qilish"
+msgstr "Отменить бронь"
+
+msgid "Band qilish (Navbatga yozilish)"
+msgstr "Забронировать (Встать в очередь)"
+
+msgid "Band qilish navbati"
+msgstr "Очередь бронирования"
+
+msgid "Band qilingan kitoblar (Navbatlarim)"
+msgstr "Забронированные книги (Моя очередь)"
+
+msgid "Band qilinganlar"
+msgstr "Бронирования"
+
+msgid "Sana"
+msgstr "Дата"
+
+msgid "Sharhlar va reyting"
+msgstr "Отзывы и рейтинг"
+
+msgid "Sharhlar"
+msgstr "Отзывы"
+
+msgid "Sharhni yangilash"
+msgstr "Обновить отзыв"
+
+msgid "Sharh qoldirish"
+msgstr "Оставить отзыв"
+
+msgid "Sharh qoldirish uchun kiring"
+msgstr "Войдите, чтобы оставить отзыв"
+
+msgid "Bu kitobga hali sharh qoldirilmagan."
+msgstr "К этой книге пока нет отзывов."
+
+msgid "Jarima"
+msgstr "Штраф"
+
+msgid "so'm"
+msgstr "сум"
+
+msgid "To'langan"
+msgstr "Оплачен"
+
+msgid "To'lanmagan jarima"
+msgstr "Неоплаченный штраф"
+
+msgid "Kunlik jarima"
+msgstr "Штраф за день"
+
+msgid "Jarima to'landi"
+msgstr "Штраф оплачен"
+
+msgid "Kechikish"
+msgstr "Просрочка"
+
+msgid "kun"
+msgstr "дн."
+
+msgid "Uzaytirilgan"
+msgstr "Продлено"
+
+msgid "kun uzaytirish"
+msgstr "дн. продлить"
+
+msgid "Qaytarilgan qarz muddatini uzaytirib bo'lmaydi."
+msgstr "Нельзя продлить уже возвращённую книгу."
+
+msgid "Muddati o'tgan qarzni uzaytirib bo'lmaydi."
+msgstr "Нельзя продлить просроченную выдачу."
+
+msgid "Qarz muddatini ko'pi bilan %(max)d marta uzaytirish mumkin."
+msgstr "Продлить срок можно не более %(max)d раз(а)."
+
+msgid "Bu kitobga boshqa o'quvchilar navbatda turgani sababli muddatni uzaytirib bo'lmaydi."
+msgstr "Нельзя продлить срок, так как на эту книгу есть очередь."
+
+msgid "\"%(title)s\" kitobi muddati %(due_date)s gacha uzaytirildi."
+msgstr "Срок возврата книги «%(title)s» продлён до %(due_date)s."
+
+msgid "Navbatdagi o'quvchi (%(reader)s) kitob tayyorligi haqida xabardor qilindi."
+msgstr "Следующий читатель в очереди (%(reader)s) уведомлён о доступности книги."
+
+msgid "Bu qarz bo'yicha jarima mavjud emas."
+msgstr "По этой выдаче нет штрафа."
+
+msgid "Jarima allaqachon to'langan deb belgilangan."
+msgstr "Штраф уже отмечен как оплаченный."
+
+msgid "\"%(title)s\" (%(reader)s) bo'yicha jarima to'landi deb belgilandi."
+msgstr "Штраф по книге «%(title)s» (%(reader)s) отмечен как оплаченный."
+
+msgid "Bu kitobdan bo'sh nusxa mavjud — to'g'ridan-to'g'ri qarzga olishingiz mumkin."
+msgstr "Есть свободные экземпляры — вы можете взять книгу сразу."
+
+msgid "Siz ushbu kitob uchun allaqachon navbatdasiz."
+msgstr "Вы уже стоите в очереди на эту книгу."
+
+msgid "\"%(title)s\" kitobi uchun navbatga yozildingiz (o'rningiz: #%(pos)d)."
+msgstr "Вы записались в очередь на «%(title)s» (позиция: #%(pos)d)."
+
+msgid "Bu band qilishni bekor qilishga ruxsatingiz yo'q."
+msgstr "У вас нет прав для отмены этой брони."
+
+msgid "\"%(title)s\" kitobi uchun band qilish bekor qilindi."
+msgstr "Бронь на книгу «%(title)s» отменена."
+
+msgid "Sharhingiz yangilandi."
+msgstr "Ваш отзыв обновлён."
+
+msgid "Sharhingiz qo'shildi. Rahmat!"
+msgstr "Ваш отзыв добавлен. Спасибо!"
+
+msgid "Sharh ma'lumotlari noto'g'ri kiritildi."
+msgstr "Некорректные данные отзыва."
+
+msgid "Bu sharhni o'chirishga ruxsatingiz yo'q."
+msgstr "У вас нет прав для удаления этого отзыва."
+
+msgid "Sharh o'chirildi."
+msgstr "Отзыв удалён."
+
+msgid "\"%(title)s\" sevimli kitoblarga qo'shildi."
+msgstr "Книга «%(title)s» добавлена в избранное."
+
+msgid "\"%(title)s\" sevimli kitoblardan olib tashlandi."
+msgstr "Книга «%(title)s» удалена из избранного."
+
+msgid "Dashboard"
+msgstr "Панель"
+
+msgid "Kutubxonachi paneli"
+msgstr "Панель библиотекаря"
+
+msgid "Mualliflar"
+msgstr "Авторы"
+
+msgid "yuklab olish"
+msgstr "скачать"
+
+msgid "Barcha qarzlar"
+msgstr "Все выдачи"
+
+msgid "Katalogdagi kitoblar"
+msgstr "Книг в каталоге"
+
+msgid "Nusxalar"
+msgstr "Экземпляры"
+
+msgid "3 kunda muddati tugaydiganlar"
+msgstr "Срок истекает за 3 дня"
+
+msgid "Mualliflar va janrlar"
+msgstr "Авторы и жанры"
+
+msgid "O'quvchilar"
+msgstr "Читатели"
+
+msgid "Top-5 eng ko'p o'qilgan kitoblar"
+msgstr "Топ-5 самых читаемых книг"
+
+msgid "Qarzlar"
+msgstr "Выдачи"
+
+msgid "Hali ma'lumot yo'q."
+msgstr "Данных пока нет."
+
+msgid "Top-5 eng faol o'quvchilar"
+msgstr "Топ-5 самых активных читателей"
+
+msgid "Jami qarzlar"
+msgstr "Всего выдач"
+
+msgid "Hozir qo'lida"
+msgstr "На руках"
+
+msgid "Muddati yaqinlashayotgan qarzlar"
+msgstr "Скоро истекает срок"
+
+msgid "Yaqin 3 kun ichida muddati tugaydigan qarzlar yo'q."
+msgstr "Нет выдач со сроком в ближайшие 3 дня."
+
+msgid "Faol band qilishlar (Navbat)"
+msgstr "Активные бронирования (Очередь)"
+
+msgid "Hozirda faol band qilishlar yo'q."
+msgstr "Активных бронирований сейчас нет."
+
+msgid "Mualliflarni boshqarish"
+msgstr "Управление авторами"
+
+msgid "Yangi muallif qo'shish"
+msgstr "Добавить автора"
+
+msgid "Muallif ismi yoki familiyasi bo'yicha qidirish..."
+msgstr "Поиск по имени или фамилии автора..."
+
+msgid "Tug'ilgan sana"
+msgstr "Дата рождения"
+
+msgid "Vafot sanasi"
+msgstr "Дата смерти"
+
+msgid "Biografiya"
+msgstr "Биография"
+
+msgid "Kitoblar soni"
+msgstr "Кол-во книг"
+
+msgid "Mualliflar topilmadi."
+msgstr "Авторы не найдены."
+
+msgid "Muallifni tahrirlash"
+msgstr "Редактировать автора"
+
+msgid "Mualliflar ro'yxatiga qaytish"
+msgstr "Вернуться к списку авторов"
+
+msgid "Muallifni o'chirish"
+msgstr "Удалить автора"
+
+msgid "Haqiqatan ham <strong>\"%(name)s\"</strong> muallifini o'chirmoqchimisiz?"
+msgstr "Вы действительно хотите удалить автора <strong>«%(name)s»</strong>?"
+
+msgid "\"%(name)s\" muallifi muvaffaqiyatli qo'shildi."
+msgstr "Автор «%(name)s» успешно добавлен."
+
+msgid "\"%(name)s\" muallifi ma'lumotlari yangilandi."
+msgstr "Данные автора «%(name)s» обновлены."
+
+msgid "\"%(name)s\" muallifiga bog'langan kitoblar mavjudligi sababli o'chirib bo'lmaydi."
+msgstr "Невозможно удалить автора «%(name)s», так как у него есть книги."
+
+msgid "\"%(name)s\" muallifi o'chirildi."
+msgstr "Автор «%(name)s» удалён."
+
+msgid "Janrlarni boshqarish"
+msgstr "Управление жанрами"
+
+msgid "Yangi janr qo'shish"
+msgstr "Добавить жанр"
+
+msgid "Janr nomi bo'yicha qidirish..."
+msgstr "Поиск по названию жанра..."
+
+msgid "Janr nomi"
+msgstr "Название жанра"
+
+msgid "Janrlar topilmadi."
+msgstr "Жанры не найдены."
+
+msgid "Janrni tahrirlash"
+msgstr "Редактировать жанр"
+
+msgid "Janrlar ro'yxatiga qaytish"
+msgstr "Вернуться к списку жанров"
+
+msgid "Janrni o'chirish"
+msgstr "Удалить жанр"
+
+msgid "Haqiqatan ham <strong>\"%(name)s\"</strong> janrini o'chirmoqchimisiz?"
+msgstr "Вы действительно хотите удалить жанр <strong>«%(name)s»</strong>?"
+
+msgid "\"%(name)s\" janri muvaffaqiyatli qo'shildi."
+msgstr "Жанр «%(name)s» успешно добавлен."
+
+msgid "\"%(name)s\" janri yangilandi."
+msgstr "Жанр «%(name)s» обновлён."
+
+msgid "\"%(name)s\" janri o'chirildi."
+msgstr "Жанр «%(name)s» удалён."
+
+msgid "Ha"
+msgstr "Да"
+
+msgid "Yo'q"
+msgstr "Нет"
+
+msgid "Tungi / kunduzgi rejim"
+msgstr "Тёмная / светлая тема"
+
+msgid "Saralash"
+msgstr "Сортировка"
+
+msgid "Saralash: A–Z"
+msgstr "Сортировка: А–Я"
+
+msgid "Saralash: Z–A"
+msgstr "Сортировка: Я–А"
+
+msgid "Eng ko'p o'qilganlar"
+msgstr "Самые популярные"
+
+msgid "Eng yuqori reyting"
+msgstr "Высокий рейтинг"
+
+msgid "Nashr yili (yangi)"
+msgstr "Год издания (новые)"
+
+msgid "Nashr yili (eski)"
+msgstr "Год издания (старые)"
+
+msgid "Yangi qo'shilganlar"
+msgstr "Недавно добавленные"
+
+msgid "Parolni o'zgartirish"
+msgstr "Сменить пароль"
+
+msgid "Xavfsizlik uchun avval joriy parolingizni, so'ng yangi parolni kiriting."
+msgstr "Для безопасности сначала введите текущий пароль, затем новый."
+
+msgid "Parolni yangilash"
+msgstr "Обновить пароль"
+
+msgid "Parolingiz muvaffaqiyatli o'zgartirildi."
+msgstr "Ваш пароль успешно изменён."
+
+msgid "Xabarlar"
+msgstr "Уведомления"
+
+msgid "Xabarnomalar"
+msgstr "Уведомления"
+
+msgid "Barchasini o'qilgan deb belgilash"
+msgstr "Отметить все как прочитанные"
+
+msgid "Yangi"
+msgstr "Новое"
+
+msgid "O'qildi"
+msgstr "Прочитано"
+
+msgid "Hozircha xabarnomalar yo'q."
+msgstr "Уведомлений пока нет."
+
+msgid "Barcha xabarnomalar o'qilgan deb belgilandi."
+msgstr "Все уведомления отмечены как прочитанные."
+
+msgid "Band qilingan kitob tayyor!"
+msgstr "Забронированная книга готова!"
+
+msgid "\"%(title)s\" kitobi kutubxonaga qaytarildi. Endi uni qarzga olishingiz mumkin."
+msgstr "Книга «%(title)s» возвращена в библиотеку. Теперь вы можете её взять."

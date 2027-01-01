@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% load i18n library_tags %}
+
+{% block title %}{% trans "Muddati o'tgan qarzlar" %} — {% trans "Kutubxona" %}{% endblock %}
+
+{% block content %}
+<div class="header-row">
+    <h1>{% trans "Muddati o'tgan qarzlar" %}</h1>
+    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <a href="{% url 'library:export_loans_csv' %}?scope=overdue" class="btn btn-secondary btn-sm">CSV {% trans "yuklab olish" %}</a>
+        <a href="{% url 'library:active_loans' %}" class="btn btn-secondary btn-sm">{% trans "Barcha faol qarzlar" %}</a>
+    </div>
+</div>
+
+<div class="card">
+    {% if loans %}
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>{% trans "O'quvchi" %}</th>
+                        <th>{% trans "Kitob" %}</th>
+                        <th>{% trans "Olingan sana" %}</th>
+                        <th>{% trans "Qaytarish muddati" %}</th>
+                        <th>{% trans "Kechikish" %}</th>
+                        <th>{% trans "Jarima" %}</th>
+                        <th>{% trans "Amal" %}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for loan in loans %}
+                        <tr>
+                            <td>{{ loan.reader.username }}</td>
+                            <td>
+                                <a href="{% url 'library:book_detail' slug=loan.book.slug %}">{{ loan.book.title }}</a>
+                            </td>
+                            <td>{{ loan.borrowed_at|date:"Y-m-d" }}</td>
+                            <td><span class="badge badge-danger">{{ loan.due_date }}</span></td>
+                            <td>{{ loan.overdue_days }} {% trans "kun" %}</td>
+                            <td>
+                                <span class="badge {% if loan.fine_paid %}badge-success{% else %}badge-danger{% endif %}">
+                                    {{ loan.fine_amount }} {% trans "so'm" %}
+                                    {% if loan.fine_paid %}({% trans "To'langan" %}){% endif %}
+                                </span>
+                            </td>
+                            <td style="display: flex; gap: 6px; flex-wrap: wrap;">
+                                <form method="post" action="{% url 'library:return_loan' pk=loan.pk %}" class="inline-form">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                                    <button type="submit" class="btn btn-success btn-sm">{% trans "Qaytarildi" %}</button>
+                                </form>
+                                {% if not loan.fine_paid %}
+                                    <form method="post" action="{% url 'library:mark_fine_paid' pk=loan.pk %}" class="inline-form">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                                        <button type="submit" class="btn btn-secondary btn-sm">{% trans "Jarima to'landi" %}</button>
+                                    </form>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% if is_paginated %}
+            <nav class="pagination">
+                {% if page_obj.has_previous %}
+                    <a class="btn btn-secondary btn-sm" href="?{% query_transform page=page_obj.previous_page_number %}">&laquo; {% trans "Oldingi" %}</a>
+                {% endif %}
+                <span class="muted">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+                {% if page_obj.has_next %}
+                    <a class="btn btn-secondary btn-sm" href="?{% query_transform page=page_obj.next_page_number %}">{% trans "Keyingi" %} &raquo;</a>
+                {% endif %}
+            </nav>
+        {% endif %}
+    {% else %}
+        <p class="muted" style="margin: 0;">{% trans "Muddati o'tgan qarzlar yo'q." %}</p>
+    {% endif %}
+</div>
+{% endblock %}

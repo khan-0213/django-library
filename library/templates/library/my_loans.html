@@ -1,0 +1,211 @@
+{% extends 'base.html' %}
+{% load i18n library_tags %}
+
+{% block title %}{% trans "Mening qarzlarim" %} — {% trans "Kutubxona" %}{% endblock %}
+
+{% block content %}
+<div class="header-row">
+    <h1>{% trans "Mening qarzlarim" %}</h1>
+    <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+        <span class="badge {% if remaining_borrow_limit > 0 %}badge-info{% else %}badge-danger{% endif %}">
+            {% trans "Faol qarzlar" %}: {{ active_loans_count }} / {{ max_active_loans }}
+        </span>
+        {% if total_unpaid_fine %}
+            <span class="badge badge-danger">
+                {% trans "To'lanmagan jarima" %}: {{ total_unpaid_fine }} {% trans "so'm" %}
+            </span>
+        {% endif %}
+        <span class="muted">
+            {% blocktrans with count=remaining_borrow_limit %}Yana {{ count }} ta kitob olish mumkin{% endblocktrans %}
+        </span>
+    </div>
+</div>
+
+{% if overdue_loans %}
+    <div class="alert alert-error" style="margin-bottom: 18px;">
+        {% blocktrans with count=overdue_loans|length %}Sizda <strong>{{ count }}</strong> ta muddati o'tgan kitob bor! Iltimos, tezroq kutubxonaga qaytaring.{% endblocktrans %}
+        ({% trans "Kunlik jarima" %}: {{ daily_fine_amount }} {% trans "so'm" %})
+    </div>
+{% endif %}
+
+{% if active_reservations %}
+    <div class="card">
+        <h2 style="margin-top: 0; font-size: 1.15rem;">{% trans "Band qilingan kitoblar (Navbatlarim)" %} ({{ active_reservations|length }})</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>{% trans "Kitob" %}</th>
+                        <th>{% trans "Muallif" %}</th>
+                        <th>{% trans "Holat" %}</th>
+                        <th>{% trans "Amal" %}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for res in active_reservations %}
+                        <tr>
+                            <td>
+                                <a href="{% url 'library:book_detail' slug=res.book.slug %}">{{ res.book.title }}</a>
+                            </td>
+                            <td>{{ res.book.author.full_name }}</td>
+                            <td>
+                                {% if res.status == 'notified' %}
+                                    <span class="badge badge-success">{% trans "Kitob siz uchun tayyor!" %}</span>
+                                {% else %}
+                                    <span class="badge badge-info">{% trans "Navbatda" %} #{{ res.queue_position }}</span>
+                                {% endif %}
+                            </td>
+                            <td style="display: flex; gap: 6px; flex-wrap: wrap;">
+                                {% if res.status == 'notified' and res.book.is_available %}
+                                    <form method="post" action="{% url 'library:borrow_book' slug=res.book.slug %}" class="inline-form">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn btn-sm">{% trans "Qarzga olish" %}</button>
+                                    </form>
+                                {% endif %}
+                                <form method="post" action="{% url 'library:cancel_reservation' pk=res.pk %}" class="inline-form">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                                    <button type="submit" class="btn btn-secondary btn-sm">{% trans "Bekor qilish" %}</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endif %}
+
+<div class="card">
+    <h2 style="margin-top: 0; font-size: 1.15rem;">{% trans "Hozir qo'limdagi kitoblar" %} ({{ active_loans_count }})</h2>
+    {% if active_loans %}
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>{% trans "Kitob" %}</th>
+                        <th>{% trans "Muallif" %}</th>
+                        <th>{% trans "Olingan sana" %}</th>
+                        <th>{% trans "Qaytarish muddati" %}</th>
+                        <th>{% trans "Holat" %}</th>
+                        <th>{% trans "Jarima" %}</th>
+                        <th>{% trans "Amal" %}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for loan in active_loans %}
+                        <tr>
+                            <td>
+                                <a href="{% url 'library:book_detail' slug=loan.book.slug %}">{{ loan.book.title }}</a>
+                            </td>
+                            <td>
+                                <a href="{% url 'library:author_detail' pk=loan.book.author.pk %}">{{ loan.book.author.full_name }}</a>
+                            </td>
+                            <td>{{ loan.borrowed_at|date:"Y-m-d H:i" }}</td>
+                            <td>
+                                {{ loan.due_date }}
+                                {% if loan.renewed_count %}
+                                    <span class="badge badge-info">{% trans "Uzaytirilgan" %}</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if loan.is_overdue %}
+                                    <span class="badge badge-danger">
+                                        {% trans "Muddati o'tgan" %} ({{ loan.overdue_days }} {% trans "kun" %})
+                                    </span>
+                                {% else %}
+                                    <span class="badge badge-warning">{% trans "Qarzda" %}</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if loan.fine_amount %}
+                                    <span class="badge {% if loan.fine_paid %}badge-success{% else %}badge-danger{% endif %}">
+                                        {{ loan.fine_amount }} {% trans "so'm" %}
+                                        {% if loan.fine_paid %}({% trans "To'langan" %}){% endif %}
+                                    </span>
+                                {% else %}
+                                    <span class="muted">0</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if loan.can_renew %}
+                                    <form method="post" action="{% url 'library:renew_loan' pk=loan.pk %}" class="inline-form">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                                        <button type="submit" class="btn btn-secondary btn-sm">
+                                            +{{ renewal_days }} {% trans "kun uzaytirish" %}
+                                        </button>
+                                    </form>
+                                {% else %}
+                                    <span class="muted">—</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="muted" style="margin: 0;">
+            {% trans "Hozirda sizda qarzga olingan kitoblar yo'q." %}
+            <a href="{% url 'library:book_list' %}">{% trans "Katalogdan kitob tanlang" %}</a>.
+        </p>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h2 style="margin-top: 0; font-size: 1.15rem;">{% trans "Qaytarilgan kitoblar tarixi" %}</h2>
+    {% if returned_loans %}
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>{% trans "Kitob" %}</th>
+                        <th>{% trans "Muallif" %}</th>
+                        <th>{% trans "Olingan sana" %}</th>
+                        <th>{% trans "Qaytarilgan sana" %}</th>
+                        <th>{% trans "Jarima" %}</th>
+                        <th>{% trans "Holat" %}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for loan in returned_loans %}
+                        <tr>
+                            <td>
+                                <a href="{% url 'library:book_detail' slug=loan.book.slug %}">{{ loan.book.title }}</a>
+                            </td>
+                            <td>{{ loan.book.author.full_name }}</td>
+                            <td>{{ loan.borrowed_at|date:"Y-m-d" }}</td>
+                            <td>{{ loan.returned_at|date:"Y-m-d H:i" }}</td>
+                            <td>
+                                {% if loan.fine_amount %}
+                                    <span class="badge {% if loan.fine_paid %}badge-success{% else %}badge-danger{% endif %}">
+                                        {{ loan.fine_amount }} {% trans "so'm" %}
+                                    </span>
+                                {% else %}
+                                    <span class="muted">0</span>
+                                {% endif %}
+                            </td>
+                            <td><span class="badge badge-success">{% trans "Qaytarilgan" %}</span></td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% if returned_page_obj.has_other_pages %}
+            <nav class="pagination">
+                {% if returned_page_obj.has_previous %}
+                    <a class="btn btn-secondary btn-sm" href="?{% query_transform page=returned_page_obj.previous_page_number %}">&laquo; {% trans "Oldingi" %}</a>
+                {% endif %}
+                <span class="muted">{{ returned_page_obj.number }} / {{ returned_page_obj.paginator.num_pages }}</span>
+                {% if returned_page_obj.has_next %}
+                    <a class="btn btn-secondary btn-sm" href="?{% query_transform page=returned_page_obj.next_page_number %}">{% trans "Keyingi" %} &raquo;</a>
+                {% endif %}
+            </nav>
+        {% endif %}
+    {% else %}
+        <p class="muted" style="margin: 0;">{% trans "Qaytarilgan kitoblar tarixi hali bo'sh." %}</p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% load i18n library_tags %}
+
+{% block title %}{% trans "Sevimli kitoblar" %} — {% trans "Kutubxona" %}{% endblock %}
+
+{% block content %}
+<div class="header-row">
+    <h1>{% trans "Sevimli kitoblar" %} ({{ page_obj.paginator.count }})</h1>
+    <a href="{% url 'library:book_list' %}" class="btn btn-secondary btn-sm">{% trans "Katalogga o'tish" %}</a>
+</div>
+
+{% if favorites %}
+    <div class="grid">
+        {% for fav in favorites %}
+            {% with book=fav.book %}
+                <article class="book-card">
+                    <div>
+                        <a href="{% url 'library:book_detail' slug=book.slug %}" style="text-decoration: none;">
+                            {% if book.cover %}
+                                <img src="{{ book.cover.url }}" alt="{{ book.title }}" class="book-cover">
+                            {% else %}
+                                <div class="book-cover-placeholder">{{ book.title|slice:":2"|upper }}</div>
+                            {% endif %}
+                        </a>
+                        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;">
+                            <h3 style="margin: 0 0 6px;">
+                                <a href="{% url 'library:book_detail' slug=book.slug %}">{{ book.title }}</a>
+                            </h3>
+                            <form method="post" action="{% url 'library:toggle_favorite' slug=book.slug %}" class="inline-form">
+                                {% csrf_token %}
+                                <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                                <button type="submit" class="fav-btn active" title="{% trans 'Sevimlilardan olish' %}">&#9829;</button>
+                            </form>
+                        </div>
+                        <div class="muted">
+                            {% trans "Muallif" %}:
+                            <a href="{% url 'library:author_detail' pk=book.author.pk %}">{{ book.author.full_name }}</a>
+                        </div>
+                        {% if book.genres.all %}
+                            <div class="tags">
+                                {% for genre in book.genres.all %}
+                                    <a href="{% url 'library:genre_detail' slug=genre.slug %}" class="badge badge-info">
+                                        {% trans genre.name %}
+                                    </a>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 8px; border-top: 1px solid var(--border);">
+                        {% if book.is_available %}
+                            <span class="badge badge-success">{% trans "Mavjud" %}: {{ book.available_copies }}</span>
+                        {% else %}
+                            <span class="badge badge-danger">{% trans "Bo'sh nusxa yo'q" %}</span>
+                        {% endif %}
+                        <a href="{% url 'library:book_detail' slug=book.slug %}" class="btn btn-secondary btn-sm">{% trans "Batafsil" %}</a>
+                    </div>
+                </article>
+            {% endwith %}
+        {% endfor %}
+    </div>
+
+    {% if is_paginated %}
+        <nav class="pagination">
+            {% if page_obj.has_previous %}
+                <a class="btn btn-secondary btn-sm" href="?{% query_transform page=page_obj.previous_page_number %}">&laquo; {% trans "Oldingi" %}</a>
+            {% endif %}
+            <span class="muted">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+            {% if page_obj.has_next %}
+                <a class="btn btn-secondary btn-sm" href="?{% query_transform page=page_obj.next_page_number %}">{% trans "Keyingi" %} &raquo;</a>
+            {% endif %}
+        </nav>
+    {% endif %}
+{% else %}
+    <div class="card" style="text-align: center;">
+        <p class="muted" style="margin: 0;">
+            {% trans "Sevimli kitoblar ro'yxatingiz bo'sh." %}
+            <a href="{% url 'library:book_list' %}">{% trans "Katalogdan kitob tanlang" %}</a>.
+        </p>
+    </div>
+{% endif %}
+{% endblock %}

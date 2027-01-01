@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Muallifni o'chirish" %} — {% trans "Kutubxona" %}{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 560px; margin: 24px auto;">
+    <h1 style="margin-top: 0;">{% trans "Muallifni o'chirish" %}</h1>
+    <p>
+        {% blocktrans with name=object.full_name %}Haqiqatan ham <strong>"{{ name }}"</strong> muallifini o'chirmoqchimisiz?{% endblocktrans %}
+    </p>
+
+    <form method="post" style="display: flex; gap: 10px;">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">{% trans "Ha, o'chirish" %}</button>
+        <a href="{% url 'library:author_manage_list' %}" class="btn btn-secondary">{% trans "Bekor qilish" %}</a>
+    </form>
+</div>
+{% endblock %}

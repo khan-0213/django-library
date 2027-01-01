@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% load i18n library_tags %}
+
+{% block title %}{{ author.full_name }} — {% trans "Kutubxona" %}{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 14px;">
+    <a href="{% url 'library:book_list' %}">&larr; {% trans "Katalogga qaytish" %}</a>
+</div>
+
+<div class="card">
+    <div class="header-row" style="margin-bottom: 8px;">
+        <h1 style="margin: 0;">{{ author.full_name }}</h1>
+        {% if is_librarian %}
+            <div style="display: flex; gap: 8px;">
+                <a href="{% url 'library:author_update' pk=author.pk %}" class="btn btn-secondary btn-sm">{% trans "Tahrirlash" %}</a>
+                <a href="{% url 'library:author_delete' pk=author.pk %}" class="btn btn-danger btn-sm">{% trans "O'chirish" %}</a>
+            </div>
+        {% endif %}
+    </div>
+    {% if author.birth_date or author.death_date %}
+        <p class="muted">
+            {% if author.birth_date %}{{ author.birth_date }}{% endif %}
+            {% if author.death_date %} — {{ author.death_date }}{% endif %}
+        </p>
+    {% endif %}
+    {% if author.bio %}
+        <p>{{ author.bio|linebreaksbr }}</p>
+    {% endif %}
+</div>
+
+<h2>{% trans "Muallif kitoblari" %} ({{ page_obj.paginator.count }})</h2>
+
+{% if books %}
+    <div class="grid">
+        {% for book in books %}
+            <article class="book-card">
+                <div>
+                    <h3><a href="{% url 'library:book_detail' slug=book.slug %}">{{ book.title }}</a></h3>
+                    {% if book.published_year %}
+                        <div class="muted">{% trans "Nashr yili" %}: {{ book.published_year }}</div>
+                    {% endif %}
+                    <div class="tags">
+                        {% for genre in book.genres.all %}
+                            <a href="{% url 'library:genre_detail' slug=genre.slug %}" class="badge badge-info">{% trans genre.name %}</a>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div style="display: flex; align-items: center; justify-content: space-between; padding-top: 8px; border-top: 1px solid var(--border);">
+                    {% if book.is_available %}
+                        <span class="badge badge-success">{% trans "Mavjud" %}: {{ book.available_copies }}</span>
+                    {% else %}
+                        <span class="badge badge-danger">{% trans "Bo'sh nusxa yo'q" %}</span>
+                    {% endif %}
+                    <a href="{% url 'library:book_detail' slug=book.slug %}" class="btn btn-secondary btn-sm">{% trans "Batafsil" %}</a>
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+
+    {% if page_obj.has_other_pages %}
+        <nav class="pagination">
+            {% if page_obj.has_previous %}
+                <a class="btn btn-secondary btn-sm" href="?{% query_transform page=page_obj.previous_page_number %}">&laquo; {% trans "Oldingi" %}</a>
+            {% endif %}
+            <span class="muted">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+            {% if page_obj.has_next %}
+                <a class="btn btn-secondary btn-sm" href="?{% query_transform page=page_obj.next_page_number %}">{% trans "Keyingi" %} &raquo;</a>
+            {% endif %}
+        </nav>
+    {% endif %}
+{% else %}
+    <div class="card"><p class="muted" style="margin: 0;">{% trans "Bu muallifning kitoblari hali qo'shilmagan." %}</p></div>
+{% endif %}
+{% endblock %}

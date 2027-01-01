@@ -1,0 +1,845 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Kutubxona"
+msgstr "Library"
+
+msgid "Katalog"
+msgstr "Catalog"
+
+msgid "Mening qarzlarim"
+msgstr "My Loans"
+
+msgid "Profil"
+msgstr "Profile"
+
+msgid "Faol qarzlar"
+msgstr "Active Loans"
+
+msgid "Muddati o'tganlar"
+msgstr "Overdue"
+
+msgid "Kitob qo'shish"
+msgstr "Add Book"
+
+msgid "Kutubxonachi"
+msgstr "Librarian"
+
+msgid "O'quvchi"
+msgstr "Reader"
+
+msgid "Chiqish"
+msgstr "Log out"
+
+msgid "Kirish"
+msgstr "Log in"
+
+msgid "Ro'yxatdan o'tish"
+msgstr "Sign up"
+
+msgid "Til tanlash"
+msgstr "Select language"
+
+msgid "Tizimga kirish"
+msgstr "Sign in"
+
+msgid "Kitob qarzga olish va shaxsiy sahifangizni ko'rish uchun tizimga kiring."
+msgstr "Sign in to borrow books and view your personal dashboard."
+
+msgid "Foydalanuvchi nomi"
+msgstr "Username"
+
+msgid "Parol"
+msgstr "Password"
+
+msgid "Hisobingiz yo'qmi?"
+msgstr "Don't have an account?"
+
+msgid "O'quvchi sifatida hisob yarating va kutubxona kitoblaridan foydalaning."
+msgstr "Create a reader account to borrow books from the library."
+
+msgid "Allaqachon hisobingiz bormi?"
+msgstr "Already have an account?"
+
+msgid "Kitoblar katalogi"
+msgstr "Book Catalog"
+
+msgid "Yangi kitob qo'shish"
+msgstr "Add New Book"
+
+msgid "Sarlavha, muallif, janr yoki ISBN bo'yicha qidirish..."
+msgstr "Search by title, author, genre, or ISBN..."
+
+msgid "Barcha janrlar"
+msgstr "All genres"
+
+msgid "Barcha mualliflar"
+msgstr "All authors"
+
+msgid "Faqat mavjudlari"
+msgstr "Available only"
+
+msgid "Qidirish"
+msgstr "Search"
+
+msgid "Tozalash"
+msgstr "Clear"
+
+msgid "Muallif"
+msgstr "Author"
+
+msgid "Nashr yili"
+msgstr "Published year"
+
+msgid "Mavjud"
+msgstr "Available"
+
+msgid "Bo'sh nusxa yo'q"
+msgstr "Unavailable"
+
+msgid "Batafsil"
+msgstr "Details"
+
+msgid "Sahifalar"
+msgstr "Pagination"
+
+msgid "Oldingi"
+msgstr "Previous"
+
+msgid "Keyingi"
+msgstr "Next"
+
+msgid "Qidiruv shartlariga mos kitoblar topilmadi."
+msgstr "No books matched your search criteria."
+
+msgid "Katalogga qaytish"
+msgstr "Back to catalog"
+
+msgid "Tahrirlash"
+msgstr "Edit"
+
+msgid "O'chirish"
+msgstr "Delete"
+
+msgid "Mavjud nusxalar"
+msgstr "Available copies"
+
+msgid "Hozirda bo'sh nusxa qolmagan"
+msgstr "Currently out of stock"
+
+msgid "Siz bu kitobni qarzga olgansiz"
+msgstr "You have already borrowed this book"
+
+msgid "qaytarish muddati"
+msgstr "due date"
+
+msgid "Qarzga olish"
+msgstr "Borrow Book"
+
+msgid "Bo'sh nusxa qolmagani uchun qarzga olib bo'lmaydi."
+msgstr "Cannot borrow because no copies are currently available."
+
+msgid "Limit to'lgan"
+msgstr "Limit reached"
+
+msgid "Qarzga olish uchun kiring"
+msgstr "Sign in to borrow"
+
+msgid "Ushbu kitob bo'yicha faol qarzlar"
+msgstr "Active loans for this book"
+
+msgid "Olingan sana"
+msgstr "Borrowed date"
+
+msgid "Qaytarish muddati"
+msgstr "Due date"
+
+msgid "Holat"
+msgstr "Status"
+
+msgid "Amal"
+msgstr "Action"
+
+msgid "Muddati o'tgan"
+msgstr "Overdue"
+
+msgid "Qarzda"
+msgstr "Borrowed"
+
+msgid "Qaytarildi"
+msgstr "Mark Returned"
+
+msgid "Muallif kitoblari"
+msgstr "Books by author"
+
+msgid "Bu muallifning kitoblari hali qo'shilmagan."
+msgstr "No books by this author yet."
+
+msgid "Janr"
+msgstr "Genre"
+
+msgid "Ushbu janrdagi kitoblar"
+msgstr "Books in this genre"
+
+msgid "Bu janrda hozircha kitoblar yo'q."
+msgstr "No books in this genre yet."
+
+msgid "Yana %(count)s ta kitob olish mumkin"
+msgstr "You can borrow %(count)s more book(s)"
+
+msgid "Sizda <strong>%(count)s</strong> ta muddati o'tgan kitob bor! Iltimos, tezroq kutubxonaga qaytaring."
+msgstr "You have <strong>%(count)s</strong> overdue book(s)! Please return them to the library soon."
+
+msgid "Hozir qo'limdagi kitoblar"
+msgstr "Currently borrowed books"
+
+msgid "Kitob"
+msgstr "Book"
+
+msgid "Hozirda sizda qarzga olingan kitoblar yo'q."
+msgstr "You currently have no borrowed books."
+
+msgid "Katalogdan kitob tanlang"
+msgstr "Browse the catalog"
+
+msgid "Qaytarilgan kitoblar tarixi"
+msgstr "Returned books history"
+
+msgid "Qaytarilgan sana"
+msgstr "Returned date"
+
+msgid "Qaytarilgan"
+msgstr "Returned"
+
+msgid "Qaytarilgan kitoblar tarixi hali bo'sh."
+msgstr "Your returned books history is empty."
+
+msgid "Kitob nomi, ISBN yoki o'quvchi bo'yicha qidirish..."
+msgstr "Search by book title, ISBN, or reader..."
+
+msgid "Hozirda faol qarzlar mavjud emas."
+msgstr "There are no active loans right now."
+
+msgid "Muddati o'tgan qarzlar"
+msgstr "Overdue Loans"
+
+msgid "Barcha faol qarzlar"
+msgstr "All active loans"
+
+msgid "Muddati o'tgan qarzlar yo'q."
+msgstr "There are no overdue loans."
+
+msgid "Kitobni tahrirlash"
+msgstr "Edit Book"
+
+msgid "Kitob sahifasiga qaytish"
+msgstr "Back to book"
+
+msgid "Saqlash"
+msgstr "Save"
+
+msgid "Bekor qilish"
+msgstr "Cancel"
+
+msgid "Kitobni o'chirish"
+msgstr "Delete Book"
+
+msgid "Haqiqatan ham <strong>\"%(title)s\"</strong> (%(author)s) kitobini o'chirmoqchimisiz?"
+msgstr "Are you sure you want to delete <strong>\"%(title)s\"</strong> (%(author)s)?"
+
+msgid "Ha, o'chirish"
+msgstr "Yes, delete"
+
+msgid "Shaxsiy profil"
+msgstr "Personal Profile"
+
+msgid "Profilni tahrirlash"
+msgstr "Edit Profile"
+
+msgid "Email"
+msgstr "Email"
+
+msgid "Kiritilmagan"
+msgstr "Not provided"
+
+msgid "Telefon"
+msgstr "Phone"
+
+msgid "Manzil"
+msgstr "Address"
+
+msgid "Ro'yxatdan o'tgan sana"
+msgstr "Member since"
+
+msgid "O'quvchi statistikasi"
+msgstr "Reader Statistics"
+
+msgid "Jami olingan kitoblar"
+msgstr "Total books borrowed"
+
+msgid "Hozir qo'limda"
+msgstr "Currently borrowed"
+
+msgid "Qaytarilgan kitoblar"
+msgstr "Returned books"
+
+msgid "Muddatida"
+msgstr "On time"
+
+msgid "Sevimli janr"
+msgstr "Favorite genre"
+
+msgid "hali aniqlanmagan"
+msgstr "not determined yet"
+
+msgid "Kutubxonachi statistikasi"
+msgstr "Librarian Statistics"
+
+msgid "Rasmiylashtirgan qarzlari"
+msgstr "Loans processed"
+
+msgid "Katalogdagi jami kitoblar"
+msgstr "Total books in catalog"
+
+msgid "Kutubxonadagi faol qarzlar"
+msgstr "Active library loans"
+
+msgid "Kutubxonadagi muddati o'tganlar"
+msgstr "Overdue library loans"
+
+msgid "Oxirgi faollik (qarzlar)"
+msgstr "Recent activity (loans)"
+
+msgid "Barchasini ko'rish"
+msgstr "View all"
+
+msgid "Hali kitob qarzga olmagansiz."
+msgstr "You haven't borrowed any books yet."
+
+msgid "Katalogga o'tish"
+msgstr "Go to catalog"
+
+msgid "Profilga qaytish"
+msgstr "Back to profile"
+
+msgid "Yangi rasm yuklashingiz yoki ma'lumotlaringizni yangilashingiz mumkin."
+msgstr "You can upload a new picture or update your personal details."
+
+msgid "Ism"
+msgstr "First name"
+
+msgid "Familiya"
+msgstr "Last name"
+
+msgid "Profil rasmi"
+msgstr "Profile picture"
+
+msgid "Telefon raqam"
+msgstr "Phone number"
+
+msgid "O'zingiz haqingizda"
+msgstr "About you"
+
+msgid "Qisqacha ma'lumot..."
+msgstr "Short bio..."
+
+msgid "Shahar, tuman..."
+msgstr "City, district..."
+
+msgid "Sarlavha"
+msgstr "Title"
+
+msgid "Janrlar"
+msgstr "Genres"
+
+msgid "ISBN"
+msgstr "ISBN"
+
+msgid "Tavsif"
+msgstr "Description"
+
+msgid "Jami nusxalar"
+msgstr "Total copies"
+
+msgid "Vafot sanasi tug'ilgan sanadan oldin bo'lishi mumkin emas."
+msgstr "Death date cannot be earlier than birth date."
+
+msgid "Mavjud nusxalar soni jami nusxalar sonidan ko'p bo'lishi mumkin emas."
+msgstr "Available copies cannot exceed total copies."
+
+msgid "Qaytarish muddati olingan sanadan oldin bo'lishi mumkin emas."
+msgstr "Due date cannot be earlier than borrowed date."
+
+msgid "Qaytarilgan vaqt olingan vaqtdan oldin bo'lishi mumkin emas."
+msgstr "Returned time cannot be earlier than borrowed time."
+
+msgid "O'quvchi ushbu kitobni allaqachon qarzga olgan."
+msgstr "Reader has already borrowed this book."
+
+msgid "Ushbu kitobdan hozirda bo'sh nusxa mavjud emas."
+msgstr "No copies of this book are currently available."
+
+msgid "Bir o'quvchi ko'pi bilan %(limit)d ta kitob qarzga olishi mumkin."
+msgstr "A reader can borrow at most %(limit)d books at a time."
+
+msgid "Ro'yxatdan muvaffaqiyatli o'tdingiz! Endi tizimga kiring."
+msgstr "Registration successful! You can now sign in."
+
+msgid "Bu sahifa faqat kutubxonachilar uchun ruxsat etilgan."
+msgstr "This page is restricted to librarians only."
+
+msgid "Siz ushbu kitobni allaqachon qarzga olgansiz."
+msgstr "You have already borrowed this book."
+
+msgid "Siz bir vaqtning o'zida ko'pi bilan %(limit)d ta kitob qarzga olishingiz mumkin."
+msgstr "You can borrow at most %(limit)d books at the same time."
+
+msgid "Ushbu kitobdan hozirda bo'sh nusxa qolmagan."
+msgstr "No available copies left for this book."
+
+msgid "\"%(title)s\" kitobi sizga qarzga berildi."
+msgstr "\"%(title)s\" has been borrowed."
+
+msgid "Bu qarz allaqachon qaytarilgan."
+msgstr "This loan has already been returned."
+
+msgid "\"%(title)s\" kitobi (%(reader)s) qaytarildi."
+msgstr "\"%(title)s\" (%(reader)s) has been marked as returned."
+
+msgid "\"%(title)s\" kitobi muvaffaqiyatli qo'shildi."
+msgstr "\"%(title)s\" was added successfully."
+
+msgid "\"%(title)s\" kitobi muvaffaqiyatli yangilandi."
+msgstr "\"%(title)s\" was updated successfully."
+
+msgid "\"%(title)s\" kitobiga bog'langan qarz yozuvlari borligi sababli o'chirib bo'lmaydi."
+msgstr "Cannot delete \"%(title)s\" because it has existing loan records."
+
+msgid "\"%(title)s\" kitobi o'chirildi."
+msgstr "\"%(title)s\" was deleted."
+
+msgid "Profil ma'lumotlari muvaffaqiyatli yangilandi."
+msgstr "Profile updated successfully."
+
+msgid "Tarixiy roman"
+msgstr "Historical Novel"
+
+msgid "Badiiy adabiyot"
+msgstr "Fiction"
+
+msgid "Drama"
+msgstr "Drama"
+
+msgid "Fantastika"
+msgstr "Sci-Fi & Dystopia"
+
+msgid "She'riyat"
+msgstr "Poetry"
+
+msgid "Dasturlash"
+msgstr "Programming"
+
+msgid "Bolalar adabiyoti"
+msgstr "Children's Literature"
+
+msgid "Kitob muqovasi"
+msgstr "Book cover"
+
+msgid "Baho"
+msgstr "Rating"
+
+msgid "Sharh"
+msgstr "Review"
+
+msgid "Kitob haqida fikringizni yozing..."
+msgstr "Write your thoughts about this book..."
+
+msgid "Sevimlilar"
+msgstr "Favorites"
+
+msgid "Sevimli kitoblar"
+msgstr "Favorite Books"
+
+msgid "Sevimlilarga qo'shish"
+msgstr "Add to favorites"
+
+msgid "Sevimlilardan olish"
+msgstr "Remove from favorites"
+
+msgid "Sevimlilarda"
+msgstr "Saved"
+
+msgid "Sevimli kitoblar ro'yxatingiz bo'sh."
+msgstr "Your favorites list is empty."
+
+msgid "ta sharh"
+msgstr "reviews"
+
+msgid "Hali baholanmagan"
+msgstr "Not rated yet"
+
+msgid "Navbatda"
+msgstr "In queue"
+
+msgid "Tayyor"
+msgstr "Ready"
+
+msgid "Olingan"
+msgstr "Fulfilled"
+
+msgid "Bekor qilingan"
+msgstr "Cancelled"
+
+msgid "Kitob siz uchun tayyor!"
+msgstr "Book is ready for you!"
+
+msgid "Navbatdasiz"
+msgstr "You are in queue"
+
+msgid "Navbatni bekor qilish"
+msgstr "Cancel reservation"
+
+msgid "Band qilish (Navbatga yozilish)"
+msgstr "Reserve (Join queue)"
+
+msgid "Band qilish navbati"
+msgstr "Reservation Queue"
+
+msgid "Band qilingan kitoblar (Navbatlarim)"
+msgstr "Reserved Books (My Queue)"
+
+msgid "Band qilinganlar"
+msgstr "Reservations"
+
+msgid "Sana"
+msgstr "Date"
+
+msgid "Sharhlar va reyting"
+msgstr "Reviews & Ratings"
+
+msgid "Sharhlar"
+msgstr "Reviews"
+
+msgid "Sharhni yangilash"
+msgstr "Update Review"
+
+msgid "Sharh qoldirish"
+msgstr "Submit Review"
+
+msgid "Sharh qoldirish uchun kiring"
+msgstr "Sign in to write a review"
+
+msgid "Bu kitobga hali sharh qoldirilmagan."
+msgstr "No reviews for this book yet."
+
+msgid "Jarima"
+msgstr "Fine"
+
+msgid "so'm"
+msgstr "UZS"
+
+msgid "To'langan"
+msgstr "Paid"
+
+msgid "To'lanmagan jarima"
+msgstr "Unpaid fine"
+
+msgid "Kunlik jarima"
+msgstr "Daily fine"
+
+msgid "Jarima to'landi"
+msgstr "Mark fine paid"
+
+msgid "Kechikish"
+msgstr "Overdue"
+
+msgid "kun"
+msgstr "days"
+
+msgid "Uzaytirilgan"
+msgstr "Renewed"
+
+msgid "kun uzaytirish"
+msgstr "days renew"
+
+msgid "Qaytarilgan qarz muddatini uzaytirib bo'lmaydi."
+msgstr "Cannot renew a returned loan."
+
+msgid "Muddati o'tgan qarzni uzaytirib bo'lmaydi."
+msgstr "Cannot renew an overdue loan."
+
+msgid "Qarz muddatini ko'pi bilan %(max)d marta uzaytirish mumkin."
+msgstr "A loan can be renewed at most %(max)d time(s)."
+
+msgid "Bu kitobga boshqa o'quvchilar navbatda turgani sababli muddatni uzaytirib bo'lmaydi."
+msgstr "Cannot renew because other readers are waiting in queue for this book."
+
+msgid "\"%(title)s\" kitobi muddati %(due_date)s gacha uzaytirildi."
+msgstr "Loan for \"%(title)s\" renewed until %(due_date)s."
+
+msgid "Navbatdagi o'quvchi (%(reader)s) kitob tayyorligi haqida xabardor qilindi."
+msgstr "Next reader in queue (%(reader)s) has been notified that the book is ready."
+
+msgid "Bu qarz bo'yicha jarima mavjud emas."
+msgstr "There is no fine for this loan."
+
+msgid "Jarima allaqachon to'langan deb belgilangan."
+msgstr "This fine is already marked as paid."
+
+msgid "\"%(title)s\" (%(reader)s) bo'yicha jarima to'landi deb belgilandi."
+msgstr "Fine for \"%(title)s\" (%(reader)s) marked as paid."
+
+msgid "Bu kitobdan bo'sh nusxa mavjud — to'g'ridan-to'g'ri qarzga olishingiz mumkin."
+msgstr "This book has available copies — you can borrow it directly."
+
+msgid "Siz ushbu kitob uchun allaqachon navbatdasiz."
+msgstr "You are already in the queue for this book."
+
+msgid "\"%(title)s\" kitobi uchun navbatga yozildingiz (o'rningiz: #%(pos)d)."
+msgstr "You joined the queue for \"%(title)s\" (position: #%(pos)d)."
+
+msgid "Bu band qilishni bekor qilishga ruxsatingiz yo'q."
+msgstr "You do not have permission to cancel this reservation."
+
+msgid "\"%(title)s\" kitobi uchun band qilish bekor qilindi."
+msgstr "Reservation for \"%(title)s\" has been cancelled."
+
+msgid "Sharhingiz yangilandi."
+msgstr "Your review has been updated."
+
+msgid "Sharhingiz qo'shildi. Rahmat!"
+msgstr "Your review has been posted. Thank you!"
+
+msgid "Sharh ma'lumotlari noto'g'ri kiritildi."
+msgstr "Invalid review submission."
+
+msgid "Bu sharhni o'chirishga ruxsatingiz yo'q."
+msgstr "You do not have permission to delete this review."
+
+msgid "Sharh o'chirildi."
+msgstr "Review deleted."
+
+msgid "\"%(title)s\" sevimli kitoblarga qo'shildi."
+msgstr "\"%(title)s\" added to your favorites."
+
+msgid "\"%(title)s\" sevimli kitoblardan olib tashlandi."
+msgstr "\"%(title)s\" removed from your favorites."
+
+msgid "Dashboard"
+msgstr "Dashboard"
+
+msgid "Kutubxonachi paneli"
+msgstr "Librarian Dashboard"
+
+msgid "Mualliflar"
+msgstr "Authors"
+
+msgid "yuklab olish"
+msgstr "export"
+
+msgid "Barcha qarzlar"
+msgstr "All loans"
+
+msgid "Katalogdagi kitoblar"
+msgstr "Books in catalog"
+
+msgid "Nusxalar"
+msgstr "Copies"
+
+msgid "3 kunda muddati tugaydiganlar"
+msgstr "Due within 3 days"
+
+msgid "Mualliflar va janrlar"
+msgstr "Authors & genres"
+
+msgid "O'quvchilar"
+msgstr "Readers"
+
+msgid "Top-5 eng ko'p o'qilgan kitoblar"
+msgstr "Top 5 Most Borrowed Books"
+
+msgid "Qarzlar"
+msgstr "Loans"
+
+msgid "Hali ma'lumot yo'q."
+msgstr "No data yet."
+
+msgid "Top-5 eng faol o'quvchilar"
+msgstr "Top 5 Most Active Readers"
+
+msgid "Jami qarzlar"
+msgstr "Total loans"
+
+msgid "Hozir qo'lida"
+msgstr "Currently borrowed"
+
+msgid "Muddati yaqinlashayotgan qarzlar"
+msgstr "Loans due soon"
+
+msgid "Yaqin 3 kun ichida muddati tugaydigan qarzlar yo'q."
+msgstr "No loans due in the next 3 days."
+
+msgid "Faol band qilishlar (Navbat)"
+msgstr "Active Reservations (Queue)"
+
+msgid "Hozirda faol band qilishlar yo'q."
+msgstr "No active reservations right now."
+
+msgid "Mualliflarni boshqarish"
+msgstr "Manage Authors"
+
+msgid "Yangi muallif qo'shish"
+msgstr "Add New Author"
+
+msgid "Muallif ismi yoki familiyasi bo'yicha qidirish..."
+msgstr "Search by author first or last name..."
+
+msgid "Tug'ilgan sana"
+msgstr "Birth date"
+
+msgid "Vafot sanasi"
+msgstr "Death date"
+
+msgid "Biografiya"
+msgstr "Biography"
+
+msgid "Kitoblar soni"
+msgstr "Books count"
+
+msgid "Mualliflar topilmadi."
+msgstr "No authors found."
+
+msgid "Muallifni tahrirlash"
+msgstr "Edit Author"
+
+msgid "Mualliflar ro'yxatiga qaytish"
+msgstr "Back to authors list"
+
+msgid "Muallifni o'chirish"
+msgstr "Delete Author"
+
+msgid "Haqiqatan ham <strong>\"%(name)s\"</strong> muallifini o'chirmoqchimisiz?"
+msgstr "Are you sure you want to delete author <strong>\"%(name)s\"</strong>?"
+
+msgid "\"%(name)s\" muallifi muvaffaqiyatli qo'shildi."
+msgstr "Author \"%(name)s\" added successfully."
+
+msgid "\"%(name)s\" muallifi ma'lumotlari yangilandi."
+msgstr "Author \"%(name)s\" updated successfully."
+
+msgid "\"%(name)s\" muallifiga bog'langan kitoblar mavjudligi sababli o'chirib bo'lmaydi."
+msgstr "Cannot delete author \"%(name)s\" because they still have books."
+
+msgid "\"%(name)s\" muallifi o'chirildi."
+msgstr "Author \"%(name)s\" deleted."
+
+msgid "Janrlarni boshqarish"
+msgstr "Manage Genres"
+
+msgid "Yangi janr qo'shish"
+msgstr "Add New Genre"
+
+msgid "Janr nomi bo'yicha qidirish..."
+msgstr "Search by genre name..."
+
+msgid "Janr nomi"
+msgstr "Genre name"
+
+msgid "Janrlar topilmadi."
+msgstr "No genres found."
+
+msgid "Janrni tahrirlash"
+msgstr "Edit Genre"
+
+msgid "Janrlar ro'yxatiga qaytish"
+msgstr "Back to genres list"
+
+msgid "Janrni o'chirish"
+msgstr "Delete Genre"
+
+msgid "Haqiqatan ham <strong>\"%(name)s\"</strong> janrini o'chirmoqchimisiz?"
+msgstr "Are you sure you want to delete genre <strong>\"%(name)s\"</strong>?"
+
+msgid "\"%(name)s\" janri muvaffaqiyatli qo'shildi."
+msgstr "Genre \"%(name)s\" added successfully."
+
+msgid "\"%(name)s\" janri yangilandi."
+msgstr "Genre \"%(name)s\" updated successfully."
+
+msgid "\"%(name)s\" janri o'chirildi."
+msgstr "Genre \"%(name)s\" deleted."
+
+msgid "Ha"
+msgstr "Yes"
+
+msgid "Yo'q"
+msgstr "No"
+
+msgid "Tungi / kunduzgi rejim"
+msgstr "Toggle dark / light mode"
+
+msgid "Saralash"
+msgstr "Sort"
+
+msgid "Saralash: A–Z"
+msgstr "Sort: A–Z"
+
+msgid "Saralash: Z–A"
+msgstr "Sort: Z–A"
+
+msgid "Eng ko'p o'qilganlar"
+msgstr "Most popular"
+
+msgid "Eng yuqori reyting"
+msgstr "Highest rated"
+
+msgid "Nashr yili (yangi)"
+msgstr "Published year (newest)"
+
+msgid "Nashr yili (eski)"
+msgstr "Published year (oldest)"
+
+msgid "Yangi qo'shilganlar"
+msgstr "Recently added"
+
+msgid "Parolni o'zgartirish"
+msgstr "Change Password"
+
+msgid "Xavfsizlik uchun avval joriy parolingizni, so'ng yangi parolni kiriting."
+msgstr "For security, enter your current password first, then your new password."
+
+msgid "Parolni yangilash"
+msgstr "Update Password"
+
+msgid "Parolingiz muvaffaqiyatli o'zgartirildi."
+msgstr "Your password has been changed successfully."
+
+msgid "Xabarlar"
+msgstr "Alerts"
+
+msgid "Xabarnomalar"
+msgstr "Notifications"
+
+msgid "Barchasini o'qilgan deb belgilash"
+msgstr "Mark all as read"
+
+msgid "Yangi"
+msgstr "New"
+
+msgid "O'qildi"
+msgstr "Mark read"
+
+msgid "Hozircha xabarnomalar yo'q."
+msgstr "No notifications yet."
+
+msgid "Barcha xabarnomalar o'qilgan deb belgilandi."
+msgstr "All notifications marked as read."
+
+msgid "Band qilingan kitob tayyor!"
+msgstr "Reserved book is ready!"
+
+msgid "\"%(title)s\" kitobi kutubxonaga qaytarildi. Endi uni qarzga olishingiz mumkin."
+msgstr "\"%(title)s\" has been returned to the library. You can now borrow it."

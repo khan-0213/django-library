@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% load i18n library_tags %}
+
+{% block title %}{% trans "Mualliflarni boshqarish" %} — {% trans "Kutubxona" %}{% endblock %}
+
+{% block content %}
+<div class="header-row">
+    <h1>{% trans "Mualliflarni boshqarish" %}</h1>
+    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <a href="{% url 'library:author_create' %}" class="btn btn-sm">+ {% trans "Yangi muallif qo'shish" %}</a>
+        <a href="{% url 'library:librarian_dashboard' %}" class="btn btn-secondary btn-sm">{% trans "Dashboard" %}</a>
+    </div>
+</div>
+
+<div class="card">
+    <form method="get" class="filter-form">
+        <input
+            type="text"
+            name="q"
+            value="{{ search_query }}"
+            placeholder="{% trans "Muallif ismi yoki familiyasi bo'yicha qidirish..." %}"
+        >
+        <button type="submit" class="btn">{% trans "Qidirish" %}</button>
+        {% if search_query %}
+            <a href="{% url 'library:author_manage_list' %}" class="btn btn-secondary">{% trans "Tozalash" %}</a>
+        {% endif %}
+    </form>
+</div>
+
+<div class="card">
+    {% if authors %}
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>{% trans "Muallif" %}</th>
+                        <th>{% trans "Tug'ilgan sana" %}</th>
+                        <th>{% trans "Kitoblar soni" %}</th>
+                        <th>{% trans "Amal" %}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for author in authors %}
+                        <tr>
+                            <td><a href="{% url 'library:author_detail' pk=author.pk %}">{{ author.full_name }}</a></td>
+                            <td>{{ author.birth_date|default:"—" }}</td>
+                            <td><span class="badge badge-info">{{ author.books_count }}</span></td>
+                            <td style="display: flex; gap: 6px;">
+                                <a href="{% url 'library:author_update' pk=author.pk %}" class="btn btn-secondary btn-sm">{% trans "Tahrirlash" %}</a>
+                                <a href="{% url 'library:author_delete' pk=author.pk %}" class="btn btn-danger btn-sm">{% trans "O'chirish" %}</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% if is_paginated %}
+            <nav class="pagination">
+                {% if page_obj.has_previous %}
+                    <a class="btn btn-secondary btn-sm" href="?{% query_transform page=page_obj.previous_page_number %}">&laquo; {% trans "Oldingi" %}</a>
+                {% endif %}
+                <span class="muted">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+                {% if page_obj.has_next %}
+                    <a class="btn btn-secondary btn-sm" href="?{% query_transform page=page_obj.next_page_number %}">{% trans "Keyingi" %} &raquo;</a>
+                {% endif %}
+            </nav>
+        {% endif %}
+    {% else %}
+        <p class="muted" style="margin: 0;">{% trans "Mualliflar topilmadi." %}</p>
+    {% endif %}
+</div>
+{% endblock %}

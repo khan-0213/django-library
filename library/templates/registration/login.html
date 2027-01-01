@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Tizimga kirish" %} — {% trans "Kutubxona" %}{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 460px; margin: 24px auto;">
+    <h1 style="margin-top: 0;">{% trans "Tizimga kirish" %}</h1>
+    <p class="muted">{% trans "Kitob qarzga olish va shaxsiy sahifangizni ko'rish uchun tizimga kiring." %}</p>
+
+    <form method="post">
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+            <div class="alert alert-error" style="margin-bottom: 14px;">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <div class="form-group">
+            <label for="{{ form.username.id_for_label }}">{% trans "Foydalanuvchi nomi" %}</label>
+            {{ form.username }}
+            {{ form.username.errors }}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.password.id_for_label }}">{% trans "Parol" %}</label>
+            {{ form.password }}
+            {{ form.password.errors }}
+        </div>
+
+        {% if next %}
+            <input type="hidden" name="next" value="{{ next }}">
+        {% endif %}
+
+        <button type="submit" class="btn" style="width: 100%;">{% trans "Kirish" %}</button>
+    </form>
+
+    <p class="muted" style="margin-top: 16px; text-align: center;">
+        {% trans "Hisobingiz yo'qmi?" %} <a href="{% url 'library:register' %}">{% trans "Ro'yxatdan o'tish" %}</a>
+    </p>
+</div>
+{% endblock %}

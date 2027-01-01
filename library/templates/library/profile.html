@@ -1,0 +1,187 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Profil" %} — {{ user.username }} — {% trans "Kutubxona" %}{% endblock %}
+
+{% block content %}
+<div class="header-row">
+    <h1>{% trans "Shaxsiy profil" %}</h1>
+    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <a href="{% url 'library:profile_edit' %}" class="btn">{% trans "Profilni tahrirlash" %}</a>
+        <a href="{% url 'library:password_change' %}" class="btn btn-secondary">{% trans "Parolni o'zgartirish" %}</a>
+        <a href="{% url 'library:my_loans' %}" class="btn btn-secondary">{% trans "Mening qarzlarim" %}</a>
+    </div>
+</div>
+
+<div class="card">
+    <div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center;">
+        <div>
+            {% if profile.avatar %}
+                <img
+                    src="{{ profile.avatar.url }}"
+                    alt="{{ user.username }}"
+                    style="width: 112px; height: 112px; border-radius: 50%; object-fit: cover; border: 2px solid var(--border);"
+                >
+            {% else %}
+                <div
+                    style="width: 112px; height: 112px; border-radius: 50%; background: var(--info-bg); color: var(--info); display: flex; align-items: center; justify-content: center; font-size: 2.2rem; font-weight: 700; border: 2px solid var(--border);"
+                >
+                    {{ user.username|slice:":1"|upper }}
+                </div>
+            {% endif %}
+        </div>
+
+        <div style="flex: 1 1 280px;">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 6px;">
+                <h2 style="margin: 0; font-size: 1.35rem;">
+                    {% if user.get_full_name %}{{ user.get_full_name }}{% else %}{{ user.username }}{% endif %}
+                </h2>
+                <span class="badge {% if is_librarian %}badge-info{% else %}badge-muted{% endif %}">
+                    {% if is_librarian %}{% trans "Kutubxonachi" %}{% else %}{% trans "O'quvchi" %}{% endif %}
+                </span>
+            </div>
+
+            <div class="muted" style="display: grid; gap: 4px;">
+                <div><strong>{% trans "Foydalanuvchi nomi" %}:</strong> @{{ user.username }}</div>
+                <div><strong>{% trans "Email" %}:</strong> {% if user.email %}{{ user.email }}{% else %}{% trans "Kiritilmagan" %}{% endif %}</div>
+                <div><strong>{% trans "Telefon" %}:</strong> {% if profile.phone %}{{ profile.phone }}{% else %}{% trans "Kiritilmagan" %}{% endif %}</div>
+                <div><strong>{% trans "Manzil" %}:</strong> {% if profile.address %}{{ profile.address }}{% else %}{% trans "Kiritilmagan" %}{% endif %}</div>
+                <div><strong>{% trans "Ro'yxatdan o'tgan sana" %}:</strong> {{ user.date_joined|date:"Y-m-d" }}</div>
+            </div>
+
+            {% if profile.bio %}
+                <p style="margin: 12px 0 0;">{{ profile.bio|linebreaksbr }}</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<h2 style="font-size: 1.2rem; margin: 0 0 12px;">{% trans "O'quvchi statistikasi" %}</h2>
+<div class="grid" style="margin-bottom: 20px;">
+    <div class="card" style="margin-bottom: 0;">
+        <div class="muted">{% trans "Jami olingan kitoblar" %}</div>
+        <div style="font-size: 1.75rem; font-weight: 700; margin-top: 4px;">{{ stats.total_loans_count }}</div>
+    </div>
+    <div class="card" style="margin-bottom: 0;">
+        <div class="muted">{% trans "Hozir qo'limda" %}</div>
+        <div style="font-size: 1.75rem; font-weight: 700; margin-top: 4px;">
+            {{ stats.active_loans_count }} / {{ stats.max_active_loans }}
+        </div>
+        <div class="muted">
+            {% blocktrans with count=stats.remaining_borrow_limit %}Yana {{ count }} ta kitob olish mumkin{% endblocktrans %}
+        </div>
+    </div>
+    <div class="card" style="margin-bottom: 0;">
+        <div class="muted">{% trans "Qaytarilgan kitoblar" %}</div>
+        <div style="font-size: 1.75rem; font-weight: 700; color: var(--success); margin-top: 4px;">
+            {{ stats.returned_loans_count }}
+        </div>
+        <div class="muted">{% trans "Muddatida" %}: {{ stats.on_time_returned_count }}</div>
+    </div>
+    <div class="card" style="margin-bottom: 0;">
+        <div class="muted">{% trans "Muddati o'tgan qarzlar" %}</div>
+        <div style="font-size: 1.75rem; font-weight: 700; color: {% if stats.overdue_loans_count %}var(--danger){% else %}var(--text){% endif %}; margin-top: 4px;">
+            {{ stats.overdue_loans_count }}
+        </div>
+        {% if stats.favorite_genre %}
+            <div class="muted">
+                {% trans "Sevimli janr" %}:
+                <a href="{% url 'library:genre_detail' slug=stats.favorite_genre.slug %}">
+                    {% trans stats.favorite_genre.name %}
+                </a>
+            </div>
+        {% else %}
+            <div class="muted">{% trans "Sevimli janr" %}: {% trans "hali aniqlanmagan" %}</div>
+        {% endif %}
+    </div>
+    <div class="card" style="margin-bottom: 0;">
+        <div class="muted">{% trans "Sevimli kitoblar" %}</div>
+        <div style="font-size: 1.75rem; font-weight: 700; margin-top: 4px;">
+            <a href="{% url 'library:favorites' %}">{{ stats.favorites_count }}</a>
+        </div>
+        <div class="muted">{% trans "Sharhlar" %}: {{ stats.reviews_count }}</div>
+    </div>
+    <div class="card" style="margin-bottom: 0;">
+        <div class="muted">{% trans "Band qilinganlar" %}</div>
+        <div style="font-size: 1.75rem; font-weight: 700; margin-top: 4px;">{{ stats.active_reservations_count }}</div>
+        <div class="muted">
+            {% trans "To'lanmagan jarima" %}:
+            <strong style="color: {% if stats.total_unpaid_fine %}var(--danger){% else %}var(--text){% endif %};">
+                {{ stats.total_unpaid_fine }} {% trans "so'm" %}
+            </strong>
+        </div>
+    </div>
+</div>
+
+{% if is_librarian %}
+    <h2 style="font-size: 1.2rem; margin: 0 0 12px;">{% trans "Kutubxonachi statistikasi" %}</h2>
+    <div class="grid" style="margin-bottom: 20px;">
+        <div class="card" style="margin-bottom: 0;">
+            <div class="muted">{% trans "Rasmiylashtirgan qarzlari" %}</div>
+            <div style="font-size: 1.65rem; font-weight: 700; margin-top: 4px;">{{ stats.managed_loans_count }}</div>
+        </div>
+        <div class="card" style="margin-bottom: 0;">
+            <div class="muted">{% trans "Katalogdagi jami kitoblar" %}</div>
+            <div style="font-size: 1.65rem; font-weight: 700; margin-top: 4px;">{{ stats.library_total_books }}</div>
+        </div>
+        <div class="card" style="margin-bottom: 0;">
+            <div class="muted">{% trans "Kutubxonadagi faol qarzlar" %}</div>
+            <div style="font-size: 1.65rem; font-weight: 700; margin-top: 4px;">{{ stats.library_active_loans }}</div>
+        </div>
+        <div class="card" style="margin-bottom: 0;">
+            <div class="muted">{% trans "Kutubxonadagi muddati o'tganlar" %}</div>
+            <div style="font-size: 1.65rem; font-weight: 700; color: {% if stats.library_overdue_loans %}var(--danger){% else %}var(--text){% endif %}; margin-top: 4px;">
+                {{ stats.library_overdue_loans }}
+            </div>
+        </div>
+    </div>
+{% endif %}
+
+<div class="card">
+    <div class="header-row" style="margin-bottom: 12px;">
+        <h2 style="margin: 0; font-size: 1.15rem;">{% trans "Oxirgi faollik (qarzlar)" %}</h2>
+        <a href="{% url 'library:my_loans' %}" class="btn btn-secondary btn-sm">{% trans "Barchasini ko'rish" %}</a>
+    </div>
+
+    {% if recent_loans %}
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>{% trans "Kitob" %}</th>
+                        <th>{% trans "Muallif" %}</th>
+                        <th>{% trans "Olingan sana" %}</th>
+                        <th>{% trans "Qaytarish muddati" %}</th>
+                        <th>{% trans "Holat" %}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for loan in recent_loans %}
+                        <tr>
+                            <td>
+                                <a href="{% url 'library:book_detail' slug=loan.book.slug %}">{{ loan.book.title }}</a>
+                            </td>
+                            <td>{{ loan.book.author.full_name }}</td>
+                            <td>{{ loan.borrowed_at|date:"Y-m-d" }}</td>
+                            <td>{{ loan.due_date }}</td>
+                            <td>
+                                {% if loan.returned_at %}
+                                    <span class="badge badge-success">{% trans "Qaytarilgan" %}</span>
+                                {% elif loan.is_overdue %}
+                                    <span class="badge badge-danger">{% trans "Muddati o'tgan" %}</span>
+                                {% else %}
+                                    <span class="badge badge-warning">{% trans "Qarzda" %}</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="muted" style="margin: 0;">
+            {% trans "Hali kitob qarzga olmagansiz." %} <a href="{% url 'library:book_list' %}">{% trans "Katalogga o'tish" %}</a>.
+        </p>
+    {% endif %}
+</div>
+{% endblock %}

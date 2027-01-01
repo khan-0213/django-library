@@ -1,0 +1,288 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{{ book.title }} — {% trans "Kutubxona" %}{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 14px;">
+    <a href="{% url 'library:book_list' %}">&larr; {% trans "Katalogga qaytish" %}</a>
+</div>
+
+<div class="card">
+    <div style="display: flex; flex-wrap: wrap; gap: 22px;">
+        <div style="flex: 0 0 180px;">
+            {% if book.cover %}
+                <img
+                    src="{{ book.cover.url }}"
+                    alt="{{ book.title }}"
+                    style="width: 180px; height: 250px; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); display: block;"
+                >
+            {% else %}
+                <div
+                    style="width: 180px; height: 230px; border-radius: 10px; background: linear-gradient(135deg, #eff6ff, #e0e7ff); border: 1px solid var(--border); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 2.2rem; font-weight: 700;"
+                >
+                    {{ book.title|slice:":2"|upper }}
+                </div>
+            {% endif %}
+        </div>
+
+        <div style="flex: 1 1 320px;">
+            <div class="header-row" style="margin-bottom: 10px;">
+                <div>
+                    <h1>{{ book.title }}</h1>
+                    <p class="muted" style="margin: 4px 0 0;">
+                        {% trans "Muallif" %}:
+                        <a href="{% url 'library:author_detail' pk=book.author.pk %}">{{ book.author.full_name }}</a>
+                        {% if book.published_year %} &bull; {{ book.published_year }}{% endif %}
+                        &bull; ISBN: {{ book.isbn }}
+                    </p>
+                </div>
+
+                <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+                    {% if user.is_authenticated %}
+                        <form method="post" action="{% url 'library:toggle_favorite' slug=book.slug %}" class="inline-form">
+                            {% csrf_token %}
+                            <input type="hidden" name="next" value="{{ request.path }}">
+                            <button type="submit" class="fav-btn {% if is_favorite %}active{% endif %}">
+                                {% if is_favorite %}&#9829; {% trans "Sevimlilarda" %}{% else %}&#9825; {% trans "Sevimlilarga qo'shish" %}{% endif %}
+                            </button>
+                        </form>
+                    {% endif %}
+                    {% if is_librarian %}
+                        <a href="{% url 'library:book_update' slug=book.slug %}" class="btn btn-secondary btn-sm">{% trans "Tahrirlash" %}</a>
+                        <a href="{% url 'library:book_delete' slug=book.slug %}" class="btn btn-danger btn-sm">{% trans "O'chirish" %}</a>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px;">
+                {% if book.average_rating %}
+                    <span class="rating-pill">&#9733; {{ book.average_rating }} / 5 ({{ book.reviews_count }} {% trans "ta sharh" %})</span>
+                {% else %}
+                    <span class="muted">{% trans "Hali baholanmagan" %}</span>
+                {% endif %}
+                {% if waiting_reservations_count %}
+                    <span class="badge badge-warning">
+                        {% trans "Navbatda" %}: {{ waiting_reservations_count }}
+                    </span>
+                {% endif %}
+            </div>
+
+            {% if book.genres.all %}
+                <div class="tags" style="margin-bottom: 16px;">
+                    {% for genre in book.genres.all %}
+                        <a href="{% url 'library:genre_detail' slug=genre.slug %}" class="badge badge-info">{% trans genre.name %}</a>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% if book.description %}
+                <p style="margin-bottom: 18px;">{{ book.description|linebreaksbr }}</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding-top: 16px; margin-top: 14px; border-top: 1px solid var(--border);">
+        <div>
+            {% if book.is_available %}
+                <span class="badge badge-success">
+                    {% trans "Mavjud nusxalar" %}: {{ book.available_copies }} / {{ book.total_copies }}
+                </span>
+            {% else %}
+                <span class="badge badge-danger">
+                    {% trans "Hozirda bo'sh nusxa qolmagan" %} (0 / {{ book.total_copies }})
+                </span>
+            {% endif %}
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+            {% if user.is_authenticated %}
+                {% if active_loan %}
+                    <span class="badge badge-warning">
+                        {% trans "Siz bu kitobni qarzga olgansiz" %} ({% trans "qaytarish muddati" %}: {{ active_loan.due_date }})
+                    </span>
+                {% elif can_borrow %}
+                    <form method="post" action="{% url 'library:borrow_book' slug=book.slug %}" class="inline-form">
+                        {% csrf_token %}
+                        <button type="submit" class="btn">{% trans "Qarzga olish" %}</button>
+                    </form>
+                {% elif user_reservation %}
+                    {% if user_reservation.status == 'notified' %}
+                        <span class="badge badge-success">{% trans "Kitob siz uchun tayyor!" %}</span>
+                    {% else %}
+                        <span class="badge badge-info">
+                            {% trans "Navbatdasiz" %} (#{{ user_reservation.queue_position }})
+                        </span>
+                    {% endif %}
+                    <form method="post" action="{% url 'library:cancel_reservation' pk=user_reservation.pk %}" class="inline-form">
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="{{ request.path }}">
+                        <button type="submit" class="btn btn-secondary btn-sm">{% trans "Navbatni bekor qilish" %}</button>
+                    </form>
+                {% elif can_reserve %}
+                    <form method="post" action="{% url 'library:reserve_book' slug=book.slug %}" class="inline-form">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-secondary">{% trans "Band qilish (Navbatga yozilish)" %}</button>
+                    </form>
+                {% elif active_loans_count >= max_active_loans %}
+                    <span class="badge badge-danger">
+                        {% trans "Limit to'lgan" %}: {{ active_loans_count }} / {{ max_active_loans }}
+                    </span>
+                {% endif %}
+            {% else %}
+                <a href="{% url 'login' %}?next={{ request.path }}" class="btn">{% trans "Qarzga olish uchun kiring" %}</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{% if is_librarian and active_book_loans %}
+    <div class="card">
+        <h2 style="margin-top: 0; font-size: 1.15rem;">{% trans "Ushbu kitob bo'yicha faol qarzlar" %}</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>{% trans "O'quvchi" %}</th>
+                        <th>{% trans "Olingan sana" %}</th>
+                        <th>{% trans "Qaytarish muddati" %}</th>
+                        <th>{% trans "Holat" %}</th>
+                        <th>{% trans "Jarima" %}</th>
+                        <th>{% trans "Amal" %}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for loan in active_book_loans %}
+                        <tr>
+                            <td>{{ loan.reader.username }}</td>
+                            <td>{{ loan.borrowed_at|date:"Y-m-d H:i" }}</td>
+                            <td>{{ loan.due_date }}</td>
+                            <td>
+                                {% if loan.is_overdue %}
+                                    <span class="badge badge-danger">{% trans "Muddati o'tgan" %}</span>
+                                {% else %}
+                                    <span class="badge badge-warning">{% trans "Qarzda" %}</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if loan.fine_amount %}
+                                    <span class="badge {% if loan.fine_paid %}badge-success{% else %}badge-danger{% endif %}">
+                                        {{ loan.fine_amount }} {% trans "so'm" %}
+                                    </span>
+                                {% else %}
+                                    <span class="muted">0</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <form method="post" action="{% url 'library:return_loan' pk=loan.pk %}" class="inline-form">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="next" value="{{ request.path }}">
+                                    <button type="submit" class="btn btn-success btn-sm">{% trans "Qaytarildi" %}</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endif %}
+
+{% if is_librarian and book_reservations %}
+    <div class="card">
+        <h2 style="margin-top: 0; font-size: 1.15rem;">{% trans "Band qilish navbati" %} ({{ book_reservations|length }})</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>{% trans "O'quvchi" %}</th>
+                        <th>{% trans "Sana" %}</th>
+                        <th>{% trans "Holat" %}</th>
+                        <th>{% trans "Amal" %}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for res in book_reservations %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{ res.reader.username }}</td>
+                            <td>{{ res.created_at|date:"Y-m-d H:i" }}</td>
+                            <td>
+                                {% if res.status == 'notified' %}
+                                    <span class="badge badge-success">{% trans "Tayyor" %}</span>
+                                {% else %}
+                                    <span class="badge badge-warning">{% trans "Navbatda" %}</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <form method="post" action="{% url 'library:cancel_reservation' pk=res.pk %}" class="inline-form">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="next" value="{{ request.path }}">
+                                    <button type="submit" class="btn btn-secondary btn-sm">{% trans "Bekor qilish" %}</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endif %}
+
+<div class="card">
+    <h2 style="margin-top: 0; font-size: 1.2rem;">
+        {% trans "Sharhlar va reyting" %} ({{ reviews|length }})
+    </h2>
+
+    {% if user.is_authenticated and review_form %}
+        <form method="post" action="{% url 'library:book_review' slug=book.slug %}" style="margin-bottom: 20px; padding-bottom: 18px; border-bottom: 1px solid var(--border);">
+            {% csrf_token %}
+            <div style="display: grid; gap: 12px; max-width: 600px;">
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label for="{{ review_form.rating.id_for_label }}">{{ review_form.rating.label }}</label>
+                    {{ review_form.rating }}
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label for="{{ review_form.comment.id_for_label }}">{{ review_form.comment.label }}</label>
+                    {{ review_form.comment }}
+                </div>
+                <div>
+                    <button type="submit" class="btn btn-sm">
+                        {% if user_review %}{% trans "Sharhni yangilash" %}{% else %}{% trans "Sharh qoldirish" %}{% endif %}
+                    </button>
+                </div>
+            </div>
+        </form>
+    {% else %}
+        <p class="muted" style="margin-bottom: 16px;">
+            <a href="{% url 'login' %}?next={{ request.path }}">{% trans "Sharh qoldirish uchun kiring" %}</a>.
+        </p>
+    {% endif %}
+
+    {% if reviews %}
+        {% for review in reviews %}
+            <div class="review-item">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+                    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                        <strong>{{ review.reader.get_full_name|default:review.reader.username }}</strong>
+                        <span class="rating-pill">&#9733; {{ review.rating }} / 5</span>
+                        <span class="muted">{{ review.created_at|date:"Y-m-d H:i" }}</span>
+                    </div>
+                    {% if user == review.reader or is_librarian %}
+                        <form method="post" action="{% url 'library:review_delete' pk=review.pk %}" class="inline-form">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-secondary btn-sm">{% trans "O'chirish" %}</button>
+                        </form>
+                    {% endif %}
+                </div>
+                {% if review.comment %}
+                    <p style="margin: 8px 0 0;">{{ review.comment|linebreaksbr }}</p>
+                {% endif %}
+            </div>
+        {% endfor %}
+    {% else %}
+        <p class="muted" style="margin: 0;">{% trans "Bu kitobga hali sharh qoldirilmagan." %}</p>
+    {% endif %}
+</div>
+{% endblock %}

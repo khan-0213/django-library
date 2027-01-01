@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Profilni tahrirlash" %} — {% trans "Kutubxona" %}{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 14px;">
+    <a href="{% url 'library:profile' %}">&larr; {% trans "Profilga qaytish" %}</a>
+</div>
+
+<div class="card" style="max-width: 680px;">
+    <h1 style="margin-top: 0;">{% trans "Profilni tahrirlash" %}</h1>
+
+    <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 20px;">
+        {% if profile.avatar %}
+            <img
+                src="{{ profile.avatar.url }}"
+                alt="{{ user.username }}"
+                style="width: 78px; height: 78px; border-radius: 50%; object-fit: cover; border: 2px solid var(--border);"
+            >
+        {% else %}
+            <div
+                style="width: 78px; height: 78px; border-radius: 50%; background: var(--info-bg); color: var(--info); display: flex; align-items: center; justify-content: center; font-size: 1.6rem; font-weight: 700; border: 2px solid var(--border);"
+            >
+                {{ user.username|slice:":1"|upper }}
+            </div>
+        {% endif %}
+        <div class="muted">
+            <strong>@{{ user.username }}</strong><br>
+            {% trans "Yangi rasm yuklashingiz yoki ma'lumotlaringizni yangilashingiz mumkin." %}
+        </div>
+    </div>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        {% if user_form.non_field_errors or profile_form.non_field_errors %}
+            <div class="alert alert-error" style="margin-bottom: 14px;">
+                {{ user_form.non_field_errors }}
+                {{ profile_form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        {% for field in user_form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {{ field.errors }}
+            </div>
+        {% endfor %}
+
+        {% for field in profile_form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {{ field.errors }}
+            </div>
+        {% endfor %}
+
+        <div style="display: flex; gap: 10px; margin-top: 18px;">
+            <button type="submit" class="btn">{% trans "Saqlash" %}</button>
+            <a href="{% url 'library:profile' %}" class="btn btn-secondary">{% trans "Bekor qilish" %}</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% if object %}{% trans "Muallifni tahrirlash" %}{% else %}{% trans "Yangi muallif qo'shish" %}{% endif %} — {% trans "Kutubxona" %}{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 14px;">
+    <a href="{% url 'library:author_manage_list' %}">&larr; {% trans "Mualliflar ro'yxatiga qaytish" %}</a>
+</div>
+
+<div class="card" style="max-width: 640px;">
+    <h1 style="margin-top: 0;">
+        {% if object %}{% trans "Muallifni tahrirlash" %}: {{ object.full_name }}{% else %}{% trans "Yangi muallif qo'shish" %}{% endif %}
+    </h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+            <div class="alert alert-error" style="margin-bottom: 14px;">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {{ field.errors }}
+            </div>
+        {% endfor %}
+
+        <div style="display: flex; gap: 10px;">
+            <button type="submit" class="btn">{% trans "Saqlash" %}</button>
+            <a href="{% url 'library:author_manage_list' %}" class="btn btn-secondary">{% trans "Bekor qilish" %}</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,160 @@
+{% extends 'base.html' %}
+{% load i18n library_tags %}
+
+{% block title %}{% trans "Kitoblar katalogi" %} — {% trans "Kutubxona" %}{% endblock %}
+
+{% block content %}
+<div class="header-row">
+    <h1>{% trans "Kitoblar katalogi" %}</h1>
+    {% if is_librarian %}
+        <a href="{% url 'library:book_create' %}" class="btn">+ {% trans "Yangi kitob qo'shish" %}</a>
+    {% endif %}
+</div>
+
+<div class="card">
+    <form method="get" class="filter-form">
+        <input
+            type="text"
+            name="q"
+            value="{{ search_query }}"
+            placeholder="{% trans "Sarlavha, muallif, janr yoki ISBN bo'yicha qidirish..." %}"
+        >
+
+        <select name="genre">
+            <option value="">{% trans "Barcha janrlar" %}</option>
+            {% for genre in genres %}
+                <option value="{{ genre.slug }}" {% if selected_genre == genre.slug %}selected{% endif %}>
+                    {% trans genre.name %}
+                </option>
+            {% endfor %}
+        </select>
+
+        <select name="author">
+            <option value="">{% trans "Barcha mualliflar" %}</option>
+            {% for author in authors %}
+                <option value="{{ author.pk }}" {% if selected_author == author.pk|stringformat:"s" %}selected{% endif %}>
+                    {{ author.full_name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <select name="sort" aria-label="{% trans 'Saralash' %}">
+            <option value="title" {% if selected_sort == 'title' or not selected_sort %}selected{% endif %}>{% trans "Saralash: A–Z" %}</option>
+            <option value="-title" {% if selected_sort == '-title' %}selected{% endif %}>{% trans "Saralash: Z–A" %}</option>
+            <option value="popular" {% if selected_sort == 'popular' %}selected{% endif %}>{% trans "Eng ko'p o'qilganlar" %}</option>
+            <option value="rating" {% if selected_sort == 'rating' %}selected{% endif %}>{% trans "Eng yuqori reyting" %}</option>
+            <option value="year_desc" {% if selected_sort == 'year_desc' %}selected{% endif %}>{% trans "Nashr yili (yangi)" %}</option>
+            <option value="year_asc" {% if selected_sort == 'year_asc' %}selected{% endif %}>{% trans "Nashr yili (eski)" %}</option>
+            <option value="newest" {% if selected_sort == 'newest' %}selected{% endif %}>{% trans "Yangi qo'shilganlar" %}</option>
+        </select>
+
+        <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.92rem;">
+            <input type="checkbox" name="available" value="1" {% if only_available %}checked{% endif %}>
+            {% trans "Faqat mavjudlari" %}
+        </label>
+
+        <button type="submit" class="btn">{% trans "Qidirish" %}</button>
+        {% if search_query or selected_genre or selected_author or only_available or selected_sort and selected_sort != 'title' %}
+            <a href="{% url 'library:book_list' %}" class="btn btn-secondary">{% trans "Tozalash" %}</a>
+        {% endif %}
+    </form>
+</div>
+
+{% if books %}
+    <div class="grid">
+        {% for book in books %}
+            <article class="book-card">
+                <div>
+                    <a href="{% url 'library:book_detail' slug=book.slug %}" style="text-decoration: none;">
+                        {% if book.cover %}
+                            <img src="{{ book.cover.url }}" alt="{{ book.title }}" class="book-cover">
+                        {% else %}
+                            <div class="book-cover-placeholder">{{ book.title|slice:":2"|upper }}</div>
+                        {% endif %}
+                    </a>
+
+                    <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;">
+                        <h3 style="margin: 0 0 6px;">
+                            <a href="{% url 'library:book_detail' slug=book.slug %}">{{ book.title }}</a>
+                        </h3>
+                        {% if user.is_authenticated %}
+                            <form method="post" action="{% url 'library:toggle_favorite' slug=book.slug %}" class="inline-form">
+                                {% csrf_token %}
+                                <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                                <button
+                                    type="submit"
+                                    class="fav-btn {% if book.pk in favorite_book_ids %}active{% endif %}"
+                                    title="{% if book.pk in favorite_book_ids %}{% trans 'Sevimlilardan olish' %}{% else %}{% trans 'Sevimlilarga qo\'shish' %}{% endif %}"
+                                >
+                                    {% if book.pk in favorite_book_ids %}&#9829;{% else %}&#9825;{% endif %}
+                                </button>
+                            </form>
+                        {% endif %}
+                    </div>
+
+                    <div class="muted">
+                        {% trans "Muallif" %}:
+                        <a href="{% url 'library:author_detail' pk=book.author.pk %}">{{ book.author.full_name }}</a>
+                    </div>
+                    {% if book.published_year %}
+                        <div class="muted">{% trans "Nashr yili" %}: {{ book.published_year }}</div>
+                    {% endif %}
+                    {% if book.average_rating %}
+                        <div style="margin-top: 6px;">
+                            <span class="rating-pill">&#9733; {{ book.average_rating }} ({{ book.reviews_count }})</span>
+                        </div>
+                    {% endif %}
+                    {% if book.genres.all %}
+                        <div class="tags">
+                            {% for genre in book.genres.all %}
+                                <a href="{% url 'library:genre_detail' slug=genre.slug %}" class="badge badge-info">
+                                    {% trans genre.name %}
+                                </a>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 8px; border-top: 1px solid var(--border);">
+                    {% if book.is_available %}
+                        <span class="badge badge-success">
+                            {% trans "Mavjud" %}: {{ book.available_copies }} / {{ book.total_copies }}
+                        </span>
+                    {% else %}
+                        <span class="badge badge-danger">{% trans "Bo'sh nusxa yo'q" %}</span>
+                    {% endif %}
+                    <a href="{% url 'library:book_detail' slug=book.slug %}" class="btn btn-secondary btn-sm">{% trans "Batafsil" %}</a>
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+
+    {% if is_paginated %}
+        <nav class="pagination" aria-label="{% trans 'Sahifalar' %}">
+            {% if page_obj.has_previous %}
+                <a class="btn btn-secondary btn-sm" href="?{% query_transform page=page_obj.previous_page_number %}">
+                    &laquo; {% trans "Oldingi" %}
+                </a>
+            {% endif %}
+
+            {% for num in page_obj.paginator.page_range %}
+                {% if num == page_obj.number %}
+                    <span class="btn btn-sm">{{ num }}</span>
+                {% else %}
+                    <a class="btn btn-secondary btn-sm" href="?{% query_transform page=num %}">{{ num }}</a>
+                {% endif %}
+            {% endfor %}
+
+            {% if page_obj.has_next %}
+                <a class="btn btn-secondary btn-sm" href="?{% query_transform page=page_obj.next_page_number %}">
+                    {% trans "Keyingi" %} &raquo;
+                </a>
+            {% endif %}
+        </nav>
+    {% endif %}
+{% else %}
+    <div class="card" style="text-align: center;">
+        <p class="muted" style="margin: 0;">{% trans "Qidiruv shartlariga mos kitoblar topilmadi." %}</p>
+    </div>
+{% endif %}
+{% endblock %}

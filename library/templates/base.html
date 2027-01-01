@@ -1,0 +1,611 @@
+{% load i18n library_tags %}
+{% get_current_language as CURRENT_LANG %}
+<!DOCTYPE html>
+<html lang="{{ CURRENT_LANG|default:'uz' }}" translate="no" class="notranslate">
+<head>
+    <meta charset="UTF-8">
+    <meta name="google" content="notranslate">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% trans "Kutubxona" %}{% endblock %}</title>
+    <script>
+        (function () {
+            var saved = localStorage.getItem('library_theme');
+            if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+    <style>
+        :root {
+            --bg: #f6f7f9;
+            --surface: #ffffff;
+            --surface-alt: #fafafa;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --border: #e5e7eb;
+            --primary: #1d4ed8;
+            --primary-hover: #1e40af;
+            --success: #15803d;
+            --success-bg: #dcfce7;
+            --warning: #b45309;
+            --warning-bg: #fef3c7;
+            --danger: #b91c1c;
+            --danger-bg: #fee2e2;
+            --info: #0369a1;
+            --info-bg: #e0f2fe;
+            --hover-bg: #f3f4f6;
+            --input-bg: #ffffff;
+            --placeholder-grad: linear-gradient(135deg, #eff6ff, #e0e7ff);
+            --radius: 10px;
+        }
+
+        [data-theme="dark"] {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --surface-alt: #162032;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --border: #334155;
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --success: #4ade80;
+            --success-bg: #14532d;
+            --warning: #fbbf24;
+            --warning-bg: #451a03;
+            --danger: #f87171;
+            --danger-bg: #450a0a;
+            --info: #38bdf8;
+            --info-bg: #0c4a6e;
+            --hover-bg: #334155;
+            --input-bg: #0f172a;
+            --placeholder-grad: linear-gradient(135deg, #1e293b, #312e81);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+        }
+
+        a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .navbar {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .navbar-inner {
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 14px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand {
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            font-size: 0.94rem;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .nav-links a.btn {
+            color: #ffffff;
+        }
+
+        .nav-links a.btn:hover {
+            color: #ffffff;
+        }
+
+        .nav-links a.btn-secondary {
+            color: var(--text);
+        }
+
+        .nav-links a.btn-secondary:hover {
+            color: var(--text);
+        }
+
+        .lang-switcher {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            background: var(--surface-alt);
+        }
+
+        .lang-btn {
+            border: none;
+            background: transparent;
+            color: var(--muted);
+            padding: 5px 9px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .lang-btn:hover {
+            color: var(--text);
+            background: var(--hover-bg);
+        }
+
+        .lang-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .theme-btn {
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--text);
+            border-radius: 8px;
+            padding: 5px 9px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            line-height: 1.2;
+        }
+
+        .theme-btn:hover {
+            background: var(--hover-bg);
+        }
+
+        .container {
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 24px 20px 48px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 8px;
+            border: 1px solid transparent;
+            font-size: 0.92rem;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .btn:hover {
+            background: var(--primary-hover);
+            text-decoration: none;
+        }
+
+        .btn-secondary {
+            background: var(--surface);
+            color: var(--text);
+            border-color: var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--hover-bg);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: #fff;
+        }
+
+        .btn-success:hover {
+            background: #166534;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: #fff;
+        }
+
+        .btn-danger:hover {
+            background: #991b1b;
+        }
+
+        .btn-sm {
+            padding: 5px 10px;
+            font-size: 0.85rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        .badge-success { background: var(--success-bg); color: var(--success); }
+        .badge-warning { background: var(--warning-bg); color: var(--warning); }
+        .badge-danger { background: var(--danger-bg); color: var(--danger); }
+        .badge-info { background: var(--info-bg); color: var(--info); }
+        .badge-muted { background: var(--hover-bg); color: var(--text); }
+
+        .messages {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 20px;
+            display: grid;
+            gap: 10px;
+        }
+
+        .alert {
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 0.94rem;
+            border: 1px solid transparent;
+        }
+
+        .alert-success { background: var(--success-bg); color: var(--success); border-color: #bbf7d0; }
+        .alert-warning { background: var(--warning-bg); color: var(--warning); border-color: #fde68a; }
+        .alert-error { background: var(--danger-bg); color: var(--danger); border-color: #fecaca; }
+        .alert-info { background: var(--info-bg); color: var(--info); border-color: #bae6fd; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 16px;
+        }
+
+        .book-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .book-card h3 {
+            margin: 0 0 6px;
+            font-size: 1.05rem;
+        }
+
+        .muted {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .filter-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="number"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 9px 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            background: var(--input-bg);
+            color: var(--text);
+        }
+
+        .filter-form input[type="text"] {
+            flex: 2 1 220px;
+            width: auto;
+        }
+
+        .filter-form select {
+            flex: 1 1 150px;
+            width: auto;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            font-size: 0.92rem;
+        }
+
+        .errorlist {
+            list-style: none;
+            padding: 0;
+            margin: 5px 0 0;
+            color: var(--danger);
+            font-size: 0.86rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 11px 12px;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.93rem;
+        }
+
+        th {
+            color: var(--muted);
+            font-weight: 600;
+            background: var(--surface-alt);
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        .pagination {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 24px;
+        }
+
+        .header-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .header-row h1 {
+            margin: 0;
+            font-size: 1.55rem;
+        }
+
+        .inline-form {
+            display: inline;
+        }
+
+        .checkbox-list ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .checkbox-list label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 400;
+        }
+
+        .book-cover {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .book-cover-placeholder {
+            width: 100%;
+            height: 120px;
+            border-radius: 8px;
+            background: var(--placeholder-grad);
+            border: 1px solid var(--border);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .rating-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--warning);
+            background: var(--warning-bg);
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+
+        .fav-btn {
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--muted);
+            border-radius: 8px;
+            padding: 4px 9px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            line-height: 1.2;
+        }
+
+        .fav-btn:hover {
+            border-color: #fda4af;
+            color: #e11d48;
+        }
+
+        .fav-btn.active {
+            background: var(--danger-bg);
+            border-color: #fda4af;
+            color: #e11d48;
+        }
+
+        .review-item {
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .review-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a class="brand" href="{% url 'library:book_list' %}">{% trans "Kutubxona" %}</a>
+
+            <nav class="nav-links">
+                <a href="{% url 'library:book_list' %}">{% trans "Katalog" %}</a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'library:my_loans' %}">{% trans "Mening qarzlarim" %}</a>
+                    <a href="{% url 'library:favorites' %}">{% trans "Sevimlilar" %}</a>
+                    <a href="{% url 'library:notifications' %}">
+                        {% trans "Xabarlar" %}{% if unread_notifications_count %} <span class="badge badge-danger">{{ unread_notifications_count }}</span>{% endif %}
+                    </a>
+                    <a href="{% url 'library:profile' %}">{% trans "Profil" %}</a>
+                    {% if user|user_is_librarian %}
+                        <a href="{% url 'library:librarian_dashboard' %}">{% trans "Dashboard" %}</a>
+                        <a href="{% url 'library:active_loans' %}">{% trans "Faol qarzlar" %}</a>
+                        <a href="{% url 'library:overdue_loans' %}">{% trans "Muddati o'tganlar" %}</a>
+                        <a href="{% url 'library:book_create' %}" class="btn btn-sm">+ {% trans "Kitob qo'shish" %}</a>
+                    {% endif %}
+                    <a href="{% url 'library:profile' %}" class="badge {% if user|user_is_librarian %}badge-info{% else %}badge-muted{% endif %}" style="text-decoration: none;">
+                        {{ user.username }} ({% if user|user_is_librarian %}{% trans "Kutubxonachi" %}{% else %}{% trans "O'quvchi" %}{% endif %})
+                    </a>
+                    <form method="post" action="{% url 'logout' %}" class="inline-form">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-secondary btn-sm">{% trans "Chiqish" %}</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}" class="btn btn-secondary btn-sm">{% trans "Kirish" %}</a>
+                    <a href="{% url 'library:register' %}" class="btn btn-sm">{% trans "Ro'yxatdan o'tish" %}</a>
+                {% endif %}
+
+                <div class="lang-switcher" aria-label="{% trans 'Til tanlash' %}">
+                    <form method="post" action="{% url 'set_language' %}" class="inline-form">
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                        <input type="hidden" name="language" value="uz">
+                        <button type="submit" class="lang-btn {% if CURRENT_LANG|slice:':2' == 'uz' %}active{% endif %}">UZ</button>
+                    </form>
+                    <form method="post" action="{% url 'set_language' %}" class="inline-form">
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                        <input type="hidden" name="language" value="en">
+                        <button type="submit" class="lang-btn {% if CURRENT_LANG|slice:':2' == 'en' %}active{% endif %}">EN</button>
+                    </form>
+                    <form method="post" action="{% url 'set_language' %}" class="inline-form">
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                        <input type="hidden" name="language" value="ru">
+                        <button type="submit" class="lang-btn {% if CURRENT_LANG|slice:':2' == 'ru' %}active{% endif %}">RU</button>
+                    </form>
+                </div>
+
+                <button
+                    type="button"
+                    id="theme-toggle"
+                    class="theme-btn"
+                    title="{% trans 'Tungi / kunduzgi rejim' %}"
+                    aria-label="{% trans 'Tungi / kunduzgi rejim' %}"
+                >&#9790;</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    <li class="alert alert-{{ message.tags|default:'info' }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <script>
+        (function () {
+            var btn = document.getElementById('theme-toggle');
+            if (!btn) return;
+            function syncIcon() {
+                var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+                btn.innerHTML = isDark ? '&#9728;' : '&#9790;';
+            }
+            syncIcon();
+            btn.addEventListener('click', function () {
+                var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+                if (isDark) {
+                    document.documentElement.removeAttribute('data-theme');
+                    localStorage.setItem('library_theme', 'light');
+                } else {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                    localStorage.setItem('library_theme', 'dark');
+                }
+                syncIcon();
+            });
+        })();
+    </script>
+</body>
+</html>

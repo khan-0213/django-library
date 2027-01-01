@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% if object %}{% trans "Kitobni tahrirlash" %}{% else %}{% trans "Yangi kitob qo'shish" %}{% endif %} — {% trans "Kutubxona" %}{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 14px;">
+    {% if object %}
+        <a href="{% url 'library:book_detail' slug=object.slug %}">&larr; {% trans "Kitob sahifasiga qaytish" %}</a>
+    {% else %}
+        <a href="{% url 'library:book_list' %}">&larr; {% trans "Katalogga qaytish" %}</a>
+    {% endif %}
+</div>
+
+<div class="card" style="max-width: 680px;">
+    <h1 style="margin-top: 0;">
+        {% if object %}{% trans "Kitobni tahrirlash" %}: {{ object.title }}{% else %}{% trans "Yangi kitob qo'shish" %}{% endif %}
+    </h1>
+
+    {% if object and object.cover %}
+        <div style="margin-bottom: 16px;">
+            <img
+                src="{{ object.cover.url }}"
+                alt="{{ object.title }}"
+                style="width: 110px; height: 150px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border);"
+            >
+        </div>
+    {% endif %}
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+            <div class="alert alert-error" style="margin-bottom: 14px;">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        {% for field in form %}
+            <div class="form-group {% if field.name == 'genres' %}checkbox-list{% endif %}">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.help_text %}
+                    <small class="muted">{{ field.help_text }}</small>
+                {% endif %}
+                {{ field.errors }}
+            </div>
+        {% endfor %}
+
+        <div style="display: flex; gap: 10px;">
+            <button type="submit" class="btn">{% trans "Saqlash" %}</button>
+            <a href="{% if object %}{% url 'library:book_detail' slug=object.slug %}{% else %}{% url 'library:book_list' %}{% endif %}" class="btn btn-secondary">
+                {% trans "Bekor qilish" %}
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}

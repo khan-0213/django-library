@@ -1,0 +1,176 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Kutubxonachi paneli" %} — {% trans "Kutubxona" %}{% endblock %}
+
+{% block content %}
+<div class="header-row">
+    <h1>{% trans "Kutubxonachi paneli" %}</h1>
+    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <a href="{% url 'library:book_create' %}" class="btn btn-sm">+ {% trans "Kitob qo'shish" %}</a>
+        <a href="{% url 'library:author_manage_list' %}" class="btn btn-secondary btn-sm">{% trans "Mualliflar" %}</a>
+        <a href="{% url 'library:genre_manage_list' %}" class="btn btn-secondary btn-sm">{% trans "Janrlar" %}</a>
+        <a href="{% url 'library:export_loans_csv' %}?scope=all" class="btn btn-secondary btn-sm">CSV ({% trans "Barcha qarzlar" %})</a>
+    </div>
+</div>
+
+<div class="grid" style="margin-bottom: 22px;">
+    <div class="card" style="margin-bottom: 0;">
+        <div class="muted">{% trans "Katalogdagi kitoblar" %}</div>
+        <div style="font-size: 1.75rem; font-weight: 700; margin-top: 4px;">{{ kpi.total_books }}</div>
+        <div class="muted">{% trans "Nusxalar" %}: {{ kpi.available_copies }} / {{ kpi.total_copies }}</div>
+    </div>
+    <div class="card" style="margin-bottom: 0;">
+        <div class="muted">{% trans "Faol qarzlar" %}</div>
+        <div style="font-size: 1.75rem; font-weight: 700; margin-top: 4px;">
+            <a href="{% url 'library:active_loans' %}">{{ kpi.active_loans_count }}</a>
+        </div>
+        <div class="muted">{% trans "3 kunda muddati tugaydiganlar" %}: {{ kpi.due_soon_count }}</div>
+    </div>
+    <div class="card" style="margin-bottom: 0;">
+        <div class="muted">{% trans "Muddati o'tgan qarzlar" %}</div>
+        <div style="font-size: 1.75rem; font-weight: 700; margin-top: 4px;">
+            <a href="{% url 'library:overdue_loans' %}" style="color: {% if kpi.overdue_loans_count %}var(--danger){% else %}var(--text){% endif %};">
+                {{ kpi.overdue_loans_count }}
+            </a>
+        </div>
+        <div class="muted">{% trans "To'lanmagan jarima" %}: {{ kpi.total_unpaid_fines }} {% trans "so'm" %}</div>
+    </div>
+    <div class="card" style="margin-bottom: 0;">
+        <div class="muted">{% trans "Mualliflar va janrlar" %}</div>
+        <div style="font-size: 1.45rem; font-weight: 700; margin-top: 6px;">
+            <a href="{% url 'library:author_manage_list' %}">{{ kpi.total_authors }}</a>
+            /
+            <a href="{% url 'library:genre_manage_list' %}">{{ kpi.total_genres }}</a>
+        </div>
+        <div class="muted">
+            {% trans "O'quvchilar" %}: {{ kpi.total_readers }} &bull; {% trans "Navbatda" %}: {{ kpi.waiting_reservations_count }}
+        </div>
+    </div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px;">
+    <div class="card" style="margin-bottom: 0;">
+        <h2 style="margin-top: 0; font-size: 1.15rem;">{% trans "Top-5 eng ko'p o'qilgan kitoblar" %}</h2>
+        {% if top_books %}
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>{% trans "Kitob" %}</th>
+                            <th>{% trans "Muallif" %}</th>
+                            <th>{% trans "Qarzlar" %}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for book in top_books %}
+                            <tr>
+                                <td><a href="{% url 'library:book_detail' slug=book.slug %}">{{ book.title }}</a></td>
+                                <td>{{ book.author.full_name }}</td>
+                                <td><span class="badge badge-info">{{ book.loan_count }}</span></td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="muted" style="margin: 0;">{% trans "Hali ma'lumot yo'q." %}</p>
+        {% endif %}
+    </div>
+
+    <div class="card" style="margin-bottom: 0;">
+        <h2 style="margin-top: 0; font-size: 1.15rem;">{% trans "Top-5 eng faol o'quvchilar" %}</h2>
+        {% if top_readers %}
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>{% trans "O'quvchi" %}</th>
+                            <th>{% trans "Jami qarzlar" %}</th>
+                            <th>{% trans "Hozir qo'lida" %}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for reader in top_readers %}
+                            <tr>
+                                <td>{{ reader.get_full_name|default:reader.username }} <span class="muted">(@{{ reader.username }})</span></td>
+                                <td><span class="badge badge-success">{{ reader.loan_count }}</span></td>
+                                <td><span class="badge badge-warning">{{ reader.active_count }}</span></td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="muted" style="margin: 0;">{% trans "Hali ma'lumot yo'q." %}</p>
+        {% endif %}
+    </div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; margin-top: 20px;">
+    <div class="card" style="margin-bottom: 0;">
+        <div class="header-row" style="margin-bottom: 10px;">
+            <h2 style="margin: 0; font-size: 1.15rem;">{% trans "Muddati yaqinlashayotgan qarzlar" %}</h2>
+            <a href="{% url 'library:export_loans_csv' %}?scope=active" class="btn btn-secondary btn-sm">CSV</a>
+        </div>
+        {% if due_soon_loans %}
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>{% trans "O'quvchi" %}</th>
+                            <th>{% trans "Kitob" %}</th>
+                            <th>{% trans "Qaytarish muddati" %}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for loan in due_soon_loans %}
+                            <tr>
+                                <td>{{ loan.reader.username }}</td>
+                                <td><a href="{% url 'library:book_detail' slug=loan.book.slug %}">{{ loan.book.title }}</a></td>
+                                <td><span class="badge badge-warning">{{ loan.due_date }}</span></td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="muted" style="margin: 0;">{% trans "Yaqin 3 kun ichida muddati tugaydigan qarzlar yo'q." %}</p>
+        {% endif %}
+    </div>
+
+    <div class="card" style="margin-bottom: 0;">
+        <h2 style="margin-top: 0; font-size: 1.15rem;">{% trans "Faol band qilishlar (Navbat)" %}</h2>
+        {% if recent_reservations %}
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>{% trans "O'quvchi" %}</th>
+                            <th>{% trans "Kitob" %}</th>
+                            <th>{% trans "Holat" %}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for res in recent_reservations %}
+                            <tr>
+                                <td>{{ res.reader.username }}</td>
+                                <td><a href="{% url 'library:book_detail' slug=res.book.slug %}">{{ res.book.title }}</a></td>
+                                <td>
+                                    {% if res.status == 'notified' %}
+                                        <span class="badge badge-success">{% trans "Tayyor" %}</span>
+                                    {% else %}
+                                        <span class="badge badge-info">{% trans "Navbatda" %}</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="muted" style="margin: 0;">{% trans "Hozirda faol band qilishlar yo'q." %}</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
